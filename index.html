@@ -2,7 +2,7 @@
 <html lang='ko'>
 <head>
   <meta charset='utf-8'/>
-  <meta http-equiv='Content-Security-Policy' content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"/>
+  <meta http-equiv='Content-Security-Policy' content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline'; connect-src 'self' https://api.nomadcast.app; object-src 'none'; base-uri 'self'; form-action 'none'"/>
   <meta name='referrer' content='strict-origin-when-cross-origin'/>
   <meta name='viewport' content='width=device-width, initial-scale=1'/>
   <meta name='theme-color' content='#070b14'/>
@@ -224,7 +224,15 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
  section{padding:54px 0}
  .tl .row{grid-template-columns:1fr;gap:4px}
 }
-  </style>
+    .lgb{display:flex;width:100%;justify-content:center;align-items:center;height:50px;border-radius:12px;border:0;font-weight:800;font-size:15.5px;font-family:inherit;cursor:pointer;margin-top:10px}
+  .lgb.kakao{background:#FEE500;color:#191600}.lgb.google{background:#fff;color:#1f1f1f}
+  .lgb .soc{width:20px;height:20px;margin-right:8px}
+  .lgb:disabled{opacity:.6;cursor:default}
+  .lgsub{margin:0 0 6px;color:#cdd8e8;font-size:14.5px}
+  .lgfoot{margin:14px 0 2px;text-align:center;font-size:12.5px;color:var(--muted)}
+  .lgfoot a{color:var(--muted);text-decoration:underline}
+  .lgmsg{min-height:20px;margin-top:8px;font-size:13.5px;color:#ff6b81;text-align:center}
+</style>
 </head>
 <body>
 <header class='nav'>
@@ -242,7 +250,7 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
       <li><a href='#download'>다운로드</a></li>
       <li><a href='#faq'>FAQ</a></li>
     </ul>
-    <a class='navlog' href='/account.html'>로그인</a>
+    <a class='navlog' href='/account.html' id='navLog'>로그인</a>
     <a class='navdl' data-dl='1' href='#download'>⬇ 다운로드</a>
     <a class='yt' href='https://www.youtube.com/@%EB%85%B8%EB%A7%88%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%8D%94' rel='noopener' target='_blank'>▶ 유튜브</a>
   </div>
@@ -412,7 +420,7 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
       <div class='pc best'><span class='tag new'>추천</span><h3>6개월</h3><div class='won'>54,000<small>원</small></div><p>월 9,000원꼴 · 5,400원 할인</p><ul><li>1개월 이용권과 같은 혜택</li></ul></div>
     </div>
     <p class='note'>결제 수단: 신용·체크카드, 카카오페이, 토스페이, 계좌이체 · 앱 안에서는 결제하지 않아요.</p>
-    <div style='margin-top:16px;display:flex;gap:10px;flex-wrap:wrap'><a class='btn pri' href='/account.html'>카카오·구글로 로그인하고 이용권 구매</a></div>
+    <div style='margin-top:16px;display:flex;gap:10px;flex-wrap:wrap'><a class='btn pri' href='/account.html' id='passCta'>카카오·구글로 로그인하고 이용권 구매</a></div>
     <div class='legal'>
       <p>· 모든 금액은 부가세 포함이에요. 이용권은 한 번 결제하는 상품이며 자동으로 갱신되거나 결제되지 않아요. 남은 기간이 있을 때 새로 구매하면 남은 기간 뒤로 이어서 늘어나요.</p>
       <p>· <b>환불 규정</b>: 결제일로부터 7일 이내이고 이용권으로 방송 기능을 한 번도 쓰지 않았다면 전액 환불돼요. 이용을 시작한 뒤에는 이용한 일수에 해당하는 금액과 소정의 수수료를 뺀 나머지를 환불해요. 환불은 결제한 수단으로 영업일 기준 3~7일 안에 처리돼요.</p>
@@ -514,6 +522,18 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
   </div>
 </footer>
 
+<div class='modal' id='lgModal' aria-hidden='true' role='dialog' aria-modal='true' aria-labelledby='lgTitle'>
+  <div class='mbox'>
+    <button aria-label='닫기' class='mx' data-lgclose='1' type='button'>✕</button>
+    <div class='mic'>🔑</div>
+    <h3 id='lgTitle'>로그인</h3>
+    <p class='lgsub'>NomadCast 앱에서 쓰는 카카오 또는 구글 계정으로 로그인하세요. 처음이면 바로 가입돼요.</p>
+    <button class='lgb kakao' type='button' data-social='kakao'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#191600' d='M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z'/></svg>카카오로 시작하기</button>
+    <button class='lgb google' type='button' data-social='google'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#4285F4' d='M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z'/><path fill='#34A853' d='M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z'/><path fill='#FBBC05' d='M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z'/><path fill='#EA4335' d='M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z'/></svg>구글로 시작하기</button>
+    <div class='lgmsg' id='lgMsg' role='status'></div>
+    <p class='lgfoot'>로그인하면 <a href='/terms.html' target='_blank' rel='noopener'>이용약관</a>과 <a href='/privacy.html' target='_blank' rel='noopener'>개인정보처리방침</a>에 동의하는 것으로 봐요.<br/><a href='/account.html#admin'>관리자 로그인</a></p>
+  </div>
+</div>
 <script type='text/javascript'>//<![CDATA[
 (function(){
   var m=document.getElementById('dlModal'); if(!m) return;
@@ -528,6 +548,52 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   var go=document.getElementById('dlGo'); go.addEventListener('click',function(){ setTimeout(close,400); });
   if(android){ for(var k=0;k<a.length;k++) a[k].addEventListener('click',function(){ document.getElementById('dlTitle').textContent='다운로드를 시작했어요'; document.getElementById('dlGoTxt').textContent='다시 받기'; window.location.href=go.href; }); }
+})();
+//]]></script>
+<script type='text/javascript'>//<![CDATA[
+(function(){
+  'use strict';
+  // Login popup + login state on the homepage. The session is the same one account.html keeps (localStorage 'nc.web.session').
+  var API='https://api.nomadcast.app', SKEY='nc.web.session';
+  var lg=document.getElementById('lgModal'), nav=document.getElementById('navLog'), cta=document.getElementById('passCta'), lastFocus=null;
+  if(!lg||!nav) return;
+  function tok(){ try{ var s=JSON.parse(localStorage.getItem(SKEY)||'null'); return (s&&typeof s.token==='string')?s.token:''; }catch(e){ return ''; } }
+  function clear(){ try{ localStorage.removeItem(SKEY); }catch(e){} }
+  function render(){
+    var on=!!tok();
+    nav.textContent=on?'로그아웃':'로그인';
+    nav.setAttribute('aria-label',on?'로그아웃':'로그인');
+    if(cta) cta.textContent=on?'내 이용권 보기 · 이용권 구매':'카카오·구글로 로그인하고 이용권 구매';
+  }
+  function open(){ lastFocus=document.activeElement; document.getElementById('lgMsg').textContent=''; lg.classList.add('on'); lg.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; var b=lg.querySelector('[data-social]'); if(b) b.focus(); }
+  function close(){ lg.classList.remove('on'); lg.setAttribute('aria-hidden','true'); document.body.style.overflow=''; if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  function logout(){
+    var t=tok(); clear(); render();
+    if(t) fetch(API+'/api/auth/logout',{method:'POST',headers:{'Authorization':'Bearer '+t},credentials:'omit',keepalive:true}).catch(function(){});
+  }
+  nav.addEventListener('click',function(e){
+    e.preventDefault();
+    if(tok()){ if(window.confirm('로그아웃할까요?')) logout(); }
+    else open();
+  });
+  if(cta) cta.addEventListener('click',function(e){ if(!tok()){ e.preventDefault(); open(); } });
+  var bs=lg.querySelectorAll('[data-social]');
+  for(var i=0;i<bs.length;i++) bs[i].addEventListener('click',function(){
+    var p=this.getAttribute('data-social'); if(p!=='kakao'&&p!=='google') return;
+    for(var j=0;j<bs.length;j++) bs[j].disabled=true;
+    document.getElementById('lgMsg').style.color='#b8f56a'; document.getElementById('lgMsg').textContent=(p==='kakao'?'카카오':'구글')+' 로그인 화면으로 이동해요…';
+    location.href=API+'/api/auth/'+p+'/start?to=web';
+  });
+  var cs=lg.querySelectorAll('[data-lgclose]'); for(var k=0;k<cs.length;k++) cs[k].addEventListener('click',close);
+  lg.addEventListener('click',function(e){ if(e.target===lg) close(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&lg.classList.contains('on')) close(); });
+  // Back from the login page / another tab logged in or out: refresh the button.
+  window.addEventListener('pageshow',function(){ for(var j=0;j<bs.length;j++) bs[j].disabled=false; render(); });
+  window.addEventListener('storage',function(e){ if(e.key===SKEY) render(); });
+  render();
+  // Check the saved session once; drop it only when the server says it is no longer valid.
+  var t=tok();
+  if(t) fetch(API+'/api/me',{headers:{'Authorization':'Bearer '+t},credentials:'omit'}).then(function(r){ if(r.status===401){ clear(); render(); } }).catch(function(){});
 })();
 //]]></script>
 </body>

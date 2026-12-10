@@ -58,11 +58,13 @@
     .btn .soc{width:20px;height:20px;margin-right:8px;vertical-align:-4px}
     .card .btn.full + .btn.full{margin-top:10px}
     .terms{margin:14px 0 0;text-align:center;line-height:1.6}
+    .home{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-weight:800;font-size:14px}
+    .home svg{width:18px;height:18px}
     [hidden]{display:none!important}
   </style>
 </head>
 <body>
-<header class='top'><div class='in'><a class='logo' href='/'>nomad<span>cast</span></a><a class='small' href='/'>홈으로</a></div></header>
+<header class='top'><div class='in'><a class='logo' href='/'>nomad<span>cast</span></a><a class='home' href='/' aria-label='홈으로'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/></svg><span>홈</span></a></div></header>
 <main>
   <div class='banner' id='offline' hidden>지금은 회원 서버에 연결할 수 없어요. 잠시 뒤에 다시 시도해 주세요.</div>
 
@@ -294,7 +296,7 @@
   var sr = socialReturn();
   if (sr) { /* handled */ }
   else if (token()) loadMe().then(resumePayment, function () { show('vLogin'); });
-  else show('vLogin');
+  else show(location.hash === '#admin' ? 'vAdmin' : 'vLogin');
 })();
 </script>
 </body>
