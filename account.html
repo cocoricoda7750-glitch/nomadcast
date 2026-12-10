@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang='ko'>
+<head>
+  <meta charset='utf-8'/>
+  <meta http-equiv='Content-Security-Policy' content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://cdn.portone.io; connect-src 'self' https://api.nomadcast.app https://*.portone.io; frame-src https:; form-action https:; object-src 'none'; base-uri 'self'"/>
+  <meta name='referrer' content='strict-origin-when-cross-origin'/>
+  <meta name='viewport' content='width=device-width, initial-scale=1'/>
+  <meta name='theme-color' content='#070b14'/>
+  <meta name='robots' content='noindex'/>
+  <title>NomadCast 회원 · 이용권</title>
+  <link href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css' rel='stylesheet'/>
+  <style>
+    :root{color-scheme:dark;--bg:#070b14;--card:#111a2b;--card2:#16223a;--line:rgba(140,190,255,.14);--text:#eef3fb;--muted:#9fb0c6;--cyan:#38e1ff;--pink:#ff4fd8;--lime:#b8f56a;--amber:#ffc24b;--red:#ff6b81}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+    a{color:var(--cyan);text-decoration:none}
+    .top{position:sticky;top:0;z-index:5;background:rgba(7,11,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .top .in{max-width:560px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:58px;padding:0 18px}
+    .logo{font-weight:900;font-size:20px;letter-spacing:-.02em;color:var(--text)}
+    .logo span{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    main{max-width:560px;margin:0 auto;padding:22px 18px 60px}
+    h1{font-size:26px;letter-spacing:-.03em;margin:6px 0 4px}
+    h2{font-size:18px;margin:26px 0 10px;letter-spacing:-.02em}
+    .sub{color:var(--muted);margin:0 0 18px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+    label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:12px 0 6px}
+    input[type=text],input[type=tel],input[type=password]{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1322;color:var(--text);padding:0 14px;font-size:16px;font-family:inherit}
+    input:focus{outline:2px solid var(--cyan);outline-offset:1px}
+    .row{display:flex;gap:8px}.row input{flex:1}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 18px;border-radius:12px;font-weight:800;font-size:15.5px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;font-family:inherit;white-space:nowrap}
+    .btn.pri{background:linear-gradient(90deg,var(--cyan),#7aa8ff);color:#04101d;border:0}
+    .btn.full{width:100%;margin-top:16px}
+    .btn:disabled{opacity:.55;cursor:default}
+    .links{display:flex;justify-content:center;gap:14px;margin-top:14px;font-size:14px}
+    .links button{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:4px}
+    .msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--red)}
+    .msg.ok{color:var(--lime)}
+    .agree{margin-top:14px;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+    .agree label{display:flex;gap:8px;align-items:center;margin:0;font-weight:600}
+    .agree input{width:18px;height:18px;accent-color:var(--cyan)}
+    .banner{border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:16px;background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.35);color:#ffe2a6}
+    .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .stat div{background:var(--card2);border-radius:14px;padding:12px 14px}
+    .stat small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}
+    .stat b{font-size:20px}
+    .plans{display:grid;gap:10px}
+    .plan{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card2);border:1.5px solid var(--line);border-radius:16px;padding:14px;color:var(--text);cursor:pointer;font-family:inherit}
+    .plan.on{border-color:var(--cyan);background:rgba(56,225,255,.08)}
+    .plan .t{flex:1}.plan .t b{display:block;font-size:16.5px}.plan .t span{font-size:13px;color:var(--muted)}
+    .plan .p{font-weight:900;font-size:18px;white-space:nowrap}
+    .methods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .method{height:50px;border-radius:12px;border:1.5px solid var(--line);background:var(--card2);color:var(--text);font-weight:800;font-family:inherit;cursor:pointer}
+    .method.on{border-color:var(--pink);background:rgba(255,79,216,.08)}
+    .hist .r{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+    .hist .r:last-child{border-bottom:0}
+    .hist span{color:var(--muted);display:block;font-size:12.5px}
+    .small{font-size:13px;color:var(--muted)}
+    .who{display:flex;justify-content:space-between;align-items:center;gap:10px}
+    footer{max-width:560px;margin:0 auto;padding:0 18px 40px;font-size:13px;color:var(--muted)}
+    .social .btn.full{margin-top:8px}
+    .btn.kakao{background:#FEE500;color:#191600;border:0}
+    .btn.google{background:#fff;color:#1f1f1f;border:0}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body>
+<header class='top'><div class='in'><a class='logo' href='/'>nomad<span>cast</span></a><a class='small' href='/'>홈으로</a></div></header>
+<main>
+  <div class='banner' id='offline' hidden>지금은 회원 서버에 연결할 수 없어요. 잠시 뒤에 다시 시도해 주세요.</div>
+
+  <!-- login -->
+  <section id='vLogin' hidden>
+    <h1>로그인</h1>
+    <p class='sub'>NomadCast 앱과 같은 아이디로 로그인하면 이용권을 구매할 수 있어요.</p>
+    <form class='card' id='fLogin' autocomplete='on'>
+      <label for='liId'>휴대폰 번호</label>
+      <input id='liId' type='text' autocomplete='username' autocapitalize='off' spellcheck='false' placeholder='010-0000-0000' maxlength='20'/>
+      <label for='liPw'>비밀번호</label>
+      <input id='liPw' type='password' autocomplete='current-password' placeholder='비밀번호'/>
+      <div class='msg' id='liMsg' role='status'></div>
+      <button class='btn pri full' type='submit'>로그인</button>
+      <div class='links'><button type='button' data-go='reset'>비밀번호 찾기</button><button type='button' data-go='signup'>회원가입</button></div>
+      <div class='social' id='social' hidden>
+        <p class='small' style='text-align:center;margin:16px 0 8px'>앱에서 카카오·구글로 가입했다면</p>
+        <button class='btn full kakao' type='button' id='btnKakao' hidden>카카오로 로그인</button>
+        <button class='btn full google' type='button' id='btnGoogle' hidden>구글로 로그인</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- signup -->
+  <section id='vSignup' hidden>
+    <h1>회원가입</h1>
+    <p class='sub'>여기서 만든 아이디로 NomadCast 앱에도 로그인할 수 있어요.</p>
+    <form class='card' id='fSignup'>
+      <label for='suName'>이름</label>
+      <input id='suName' type='text' maxlength='20' autocomplete='name' placeholder='이름'/>
+      <label for='suPhone'>휴대폰 번호</label>
+      <div class='row'><input id='suPhone' type='tel' inputmode='numeric' autocomplete='tel' placeholder='010-0000-0000' maxlength='13'/><button class='btn' type='button' id='suSend'>인증번호 받기</button></div>
+      <label for='suCode'>인증번호</label>
+      <input id='suCode' type='tel' inputmode='numeric' autocomplete='one-time-code' maxlength='6' placeholder='6자리'/>
+      <label for='suPw'>비밀번호</label>
+      <input id='suPw' type='password' autocomplete='new-password' placeholder='영문과 숫자를 섞어 8자 이상'/>
+      <div class='agree'>
+        <label><input type='checkbox' id='agAll'/> 모두 동의</label>
+        <label><input type='checkbox' class='ag' id='agTerms'/> (필수) <a href='/terms.html' target='_blank' rel='noopener'>이용약관</a> 동의</label>
+        <label><input type='checkbox' class='ag' id='agPrivacy'/> (필수) <a href='/privacy.html' target='_blank' rel='noopener'>개인정보 수집·이용</a> 동의</label>
+        <label><input type='checkbox' class='ag' id='agAge'/> (필수) 만 14세 이상이에요</label>
+        <label><input type='checkbox' class='ag' id='agMkt'/> (선택) 소식·혜택 받기</label>
+      </div>
+      <div class='msg' id='suMsg' role='status'></div>
+      <button class='btn pri full' type='submit'>가입하기</button>
+      <div class='links'><button type='button' data-go='login'>이미 아이디가 있어요</button></div>
+    </form>
+  </section>
+
+  <!-- password reset -->
+  <section id='vReset' hidden>
+    <h1>비밀번호 찾기</h1>
+    <p class='sub'>가입한 휴대폰 번호로 인증한 뒤 새 비밀번호를 정해요. 다른 기기는 자동으로 로그아웃돼요.</p>
+    <form class='card' id='fReset'>
+      <label for='rsPhone'>휴대폰 번호</label>
+      <div class='row'><input id='rsPhone' type='tel' inputmode='numeric' placeholder='010-0000-0000' maxlength='13'/><button class='btn' type='button' id='rsSend'>인증번호 받기</button></div>
+      <label for='rsCode'>인증번호</label>
+      <input id='rsCode' type='tel' inputmode='numeric' autocomplete='one-time-code' maxlength='6' placeholder='6자리'/>
+      <label for='rsPw'>새 비밀번호</label>
+      <input id='rsPw' type='password' autocomplete='new-password' placeholder='영문과 숫자를 섞어 8자 이상'/>
+      <div class='msg' id='rsMsg' role='status'></div>
+      <button class='btn pri full' type='submit'>비밀번호 바꾸기</button>
+      <div class='links'><button type='button' data-go='login'>로그인으로 돌아가기</button></div>
+    </form>
+  </section>
+
+  <!-- my page -->
+  <section id='vMy' hidden>
+    <div class='who'><h1 id='myName'>회원님</h1><button class='btn' type='button' id='logout'>로그아웃</button></div>
+    <p class='sub' id='myId'></p>
+    <div class='card'>
+      <div class='stat'>
+        <div><small>이용권</small><b id='psName'>없음</b></div>
+        <div><small>남은 기간</small><b id='psDays'>-</b></div>
+      </div>
+      <p class='small' id='psUntil' style='margin:10px 0 0'></p>
+    </div>
+
+    <div id='buyBox'>
+      <h2>이용권 구매</h2>
+      <div class='plans' id='plans'></div>
+      <h2>결제 수단</h2>
+      <div class='methods' id='methods'></div>
+      <div class='msg' id='payMsg' role='status'></div>
+      <button class='btn pri full' type='button' id='payBtn'>결제하기</button>
+      <p class='small'>1회 결제 상품이에요. 자동으로 갱신되거나 결제되지 않아요. 남은 기간이 있으면 그 뒤로 이어서 늘어나요. 모든 금액은 부가세 포함이에요.</p>
+      <p class='small' id='testNote' hidden>테스트 서버예요. 실제로 돈이 나가지 않아요.</p>
+    </div>
+    <p class='small' id='lifeNote' hidden>관리자 계정은 평생 이용권이라 구매할 필요가 없어요.</p>
+
+    <h2>앱에 적용하기</h2>
+    <div class='card small'>NomadCast 앱에서 같은 아이디로 로그인한 뒤, 이용권 탭의 <b>이용권 새로고침</b>을 누르면 바로 적용돼요.</div>
+
+    <h2>결제 내역</h2>
+    <div class='card hist' id='hist'><p class='small'>결제 내역이 없어요.</p></div>
+  </section>
+</main>
+<footer>
+  <a href='/terms.html' target='_blank' rel='noopener'>이용약관</a> · <a href='/terms.html#refund' target='_blank' rel='noopener'>환불 규정</a> · <a href='/privacy.html' target='_blank' rel='noopener'>개인정보처리방침</a><br/>
+  결제·환불 문의 <a href='mailto:cocoricoda7750@naver.com'>cocoricoda7750@naver.com</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // API: the NomadCast server. On this PC (tests) the page is served by the server itself.
+  var LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var API = LOCAL ? location.origin : 'https://api.nomadcast.app';
+  var SKEY = 'nc.web.session', PKEY = 'nc.web.payPending';
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var pub = null, selPlan = 'm1', selMethod = 'card', me = null, payments = [];
+
+  function read(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function write(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function token() { var s = read(SKEY); return s && s.token; }
+  function err(m, c) { var e = new Error(m); e.code = c || 'ERROR'; return e; }
+  function api(path, method, data) {
+    var h = { 'Content-Type': 'application/json' }, t = token(); if (t) h.Authorization = 'Bearer ' + t;
+    return fetch(API + path, { method: method || 'GET', headers: h, body: data ? JSON.stringify(data) : undefined, credentials: 'omit' })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (d) {
+          if (!r.ok) { var e = (d && d.error) || {}; if (r.status === 401 && path === '/api/me') write(SKEY, null); throw err(e.message || '잠시 문제가 생겼어요. 다시 시도해 주세요.', e.code); }
+          $('offline').hidden = true; return d;
+        });
+      }, function () { $('offline').hidden = false; throw err('회원 서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.', 'NETWORK'); });
+  }
+  function msg(id, t, ok) { $(id).textContent = t || ''; $(id).className = 'msg' + (ok ? ' ok' : ''); }
+  function busy(form, on) { all('#' + form + ' button').forEach(function (b) { b.disabled = on; }); }
+  function normPhone(p) { return String(p || '').replace(/[^0-9]/g, ''); }
+  function validPhone(p) { return /^01[016789][0-9]{7,8}$/.test(normPhone(p)); }
+  function fmtPhone(v) { var d = normPhone(v).slice(0, 11); return d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); }
+  function goodPw(p) { return p.length >= 8 && /[A-Za-z]/.test(p) && /[0-9]/.test(p); }
+  function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function dateStr(t) { var d = new Date(t); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+  function show(v) { ['vLogin', 'vSignup', 'vReset', 'vMy'].forEach(function (id) { $(id).hidden = id !== v; }); window.scrollTo(0, 0); }
+  all('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show({ login: 'vLogin', signup: 'vSignup', reset: 'vReset' }[b.getAttribute('data-go')]); }); });
+  ['suPhone', 'rsPhone'].forEach(function (id) { $(id).addEventListener('input', function () { var v = fmtPhone(this.value); if (v !== this.value) this.value = v; }); });
+  $('liId').addEventListener('input', function () { if (/[A-Za-z_]/.test(this.value)) return; var v = fmtPhone(this.value); if (v !== this.value) this.value = v; });
+
+  function setSession(d) { write(SKEY, { token: d.token, at: Date.now() }); me = d.user; return loadMe(); }
+
+  // ---- login (phone number, or admin id) ----
+  $('fLogin').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = $('liId').value.trim(), pw = $('liPw').value, adm = /[A-Za-z]/.test(id);
+    if (adm ? !/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(id) : !validPhone(id)) return msg('liMsg', adm ? '아이디를 확인해 주세요.' : '휴대폰 번호를 확인해 주세요.');
+    if (!pw) return msg('liMsg', '비밀번호를 입력해 주세요.');
+    busy('fLogin', true); msg('liMsg', '로그인 중…', true);
+    api('/api/auth/login', 'POST', adm ? { id: id.toLowerCase(), password: pw } : { phone: normPhone(id), password: pw })
+      .then(setSession).then(function () { $('liPw').value = ''; msg('liMsg', ''); }, function (er) { msg('liMsg', er.message); })
+      .then(function () { busy('fLogin', false); });
+  });
+
+  // ---- SMS code ----
+  function sendCode(phoneId, purpose, msgId, btn) {
+    var p = $(phoneId).value; if (!validPhone(p)) return msg(msgId, '휴대폰 번호를 확인해 주세요.');
+    btn.disabled = true;
+    api('/api/auth/sms/send', 'POST', { phone: normPhone(p), purpose: purpose }).then(function (d) {
+      msg(msgId, '인증번호를 보냈어요. 3분 안에 입력해 주세요.' + (d.devCode ? ' (테스트 서버 인증번호: ' + d.devCode + ')' : ''), true);
+      var n = 60; btn.textContent = n + '초'; var t = setInterval(function () { n--; btn.textContent = n + '초'; if (n <= 0) { clearInterval(t); btn.disabled = false; btn.textContent = '다시 받기'; } }, 1000);
+    }, function (er) { btn.disabled = false; msg(msgId, er.message); });
+  }
+  $('suSend').addEventListener('click', function () { sendCode('suPhone', 'signup', 'suMsg', this); });
+  $('rsSend').addEventListener('click', function () { sendCode('rsPhone', 'reset', 'rsMsg', this); });
+
+  // ---- sign-up ----
+  $('agAll').addEventListener('change', function () { var on = this.checked; all('.ag').forEach(function (x) { x.checked = on; }); });
+  all('.ag').forEach(function (x) { x.addEventListener('change', function () { $('agAll').checked = all('.ag').every(function (y) { return y.checked; }); }); });
+  $('fSignup').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('suName').value.trim(), phone = $('suPhone').value, code = $('suCode').value.trim(), pw = $('suPw').value;
+    if (!name) return msg('suMsg', '이름을 입력해 주세요.');
+    if (!validPhone(phone)) return msg('suMsg', '휴대폰 번호를 확인해 주세요.');
+    if (!/^[0-9]{6}$/.test(code)) return msg('suMsg', '인증번호 6자리를 입력해 주세요.');
+    if (!goodPw(pw)) return msg('suMsg', '비밀번호는 영문과 숫자를 섞어 8자 이상으로 해 주세요.');
+    if (!$('agTerms').checked || !$('agPrivacy').checked || !$('agAge').checked) return msg('suMsg', '필수 항목에 동의해 주세요.');
+    busy('fSignup', true); msg('suMsg', '가입하는 중…', true);
+    api('/api/auth/signup', 'POST', { name: name, phone: normPhone(phone), code: code, password: pw, agreeTerms: true, agreePrivacy: true, agreeMarketing: $('agMkt').checked })
+      .then(setSession).then(function () { $('suPw').value = ''; }, function (er) { msg('suMsg', er.message); })
+      .then(function () { busy('fSignup', false); });
+  });
+
+  // ---- password reset ----
+  $('fReset').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var phone = $('rsPhone').value, code = $('rsCode').value.trim(), pw = $('rsPw').value;
+    if (!validPhone(phone)) return msg('rsMsg', '휴대폰 번호를 확인해 주세요.');
+    if (!/^[0-9]{6}$/.test(code)) return msg('rsMsg', '인증번호 6자리를 입력해 주세요.');
+    if (!goodPw(pw)) return msg('rsMsg', '비밀번호는 영문과 숫자를 섞어 8자 이상으로 해 주세요.');
+    busy('fReset', true);
+    api('/api/auth/reset', 'POST', { phone: normPhone(phone), code: code, password: pw })
+      .then(setSession).then(function () { $('rsPw').value = ''; }, function (er) { msg('rsMsg', er.message); })
+      .then(function () { busy('fReset', false); });
+  });
+
+  // ---- my page ----
+  function loadMe() {
+    return api('/api/me').then(function (d) { me = d.user; payments = d.payments || []; renderMe(); show('vMy'); });
+  }
+  function renderMe() {
+    var u = me || {}, p = u.pass || {}, now = Date.now(), has = (p.until || 0) > now, life = !!p.lifetime;
+    $('myName').textContent = (u.name || '회원') + '님';
+    $('myId').textContent = u.username ? '관리자 아이디 ' + u.username : (u.phone || '');
+    $('psName').textContent = has ? (p.planName || '이용권') : '없음';
+    $('psDays').textContent = life ? '평생' : has ? Math.ceil((p.until - now) / 864e5) + '일' : '-';
+    $('psUntil').textContent = life ? '관리자 계정 · 기간 제한 없음' : has ? dateStr(p.until) + '까지 이용할 수 있어요.' : '이용권이 없어도 무료 테마로 방송할 수 있어요.';
+    $('buyBox').hidden = life; $('lifeNote').hidden = !life;
+    renderPlans(); renderHist();
+  }
+  function renderPlans() {
+    if (!pub) return;
+    var box = $('plans'); box.textContent = '';
+    var monthly = (pub.plans[0] || {}).amount || 9900;
+    pub.plans.forEach(function (p) {
+      var months = Math.round(p.days / 30), save = monthly * months - p.amount;
+      var b = el('button', 'plan' + (p.id === selPlan ? ' on' : '')); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(p.id === selPlan));
+      var t = el('span', 't'); t.appendChild(el('b', '', p.name)); t.appendChild(el('span', '', p.days + '일' + (save > 0 ? ' · 월 ' + won(Math.round(p.amount / months / 10) * 10) + '원꼴 · ' + won(save) + '원 할인' : ' · 모든 기능')));
+      b.appendChild(t); b.appendChild(el('span', 'p', won(p.amount) + '원'));
+      b.addEventListener('click', function () { selPlan = p.id; renderPlans(); });
+      box.appendChild(b);
+    });
+    var mb = $('methods'); mb.textContent = '';
+    (pub.payment.methods || []).forEach(function (m) {
+      var b = el('button', 'method' + (m.id === selMethod ? ' on' : ''), m.name); b.type = 'button';
+      b.addEventListener('click', function () { selMethod = m.id; renderPlans(); });
+      mb.appendChild(b);
+    });
+    if (!(pub.payment.methods || []).some(function (m) { return m.id === selMethod; }) && pub.payment.methods.length) { selMethod = pub.payment.methods[0].id; return renderPlans(); }
+    var plan = pub.plans.filter(function (p) { return p.id === selPlan; })[0];
+    $('payBtn').textContent = (plan ? won(plan.amount) + '원 ' : '') + '결제하기';
+    $('payBtn').disabled = !(pub.payment.methods || []).length;
+    if (!(pub.payment.methods || []).length) msg('payMsg', '결제는 곧 열려요. 조금만 기다려 주세요.');
+    $('testNote').hidden = !pub.demo;
+  }
+  function renderHist() {
+    var box = $('hist'); box.textContent = '';
+    var ST = { PAID: '결제 완료', WAITING_DEPOSIT: '입금 대기', FAILED: '실패', CANCELLED: '취소', MISMATCH: '확인 필요' };
+    if (!payments.length) { box.appendChild(el('p', 'small', '결제 내역이 없어요.')); return; }
+    payments.forEach(function (p) {
+      var r = el('div', 'r'), l = el('div'), rr = el('div');
+      l.appendChild(el('b', '', p.planName)); l.appendChild(el('span', '', dateStr(p.paidAt || p.createdAt) + (p.methodName ? ' · ' + p.methodName : '')));
+      rr.appendChild(el('b', '', won(p.amount) + '원')); rr.appendChild(el('span', '', ST[p.status] || p.status));
+      r.appendChild(l); r.appendChild(rr); box.appendChild(r);
+    });
+  }
+  $('logout').addEventListener('click', function () { api('/api/auth/logout', 'POST').catch(function () {}); write(SKEY, null); me = null; show('vLogin'); });
+
+  // ---- payment (PortOne). Mobile PG pages come back to account.html?payReturn=1&paymentId=… ----
+  function loadPortOne() {
+    if (window.PortOne) return Promise.resolve(window.PortOne);
+    return new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = 'https://cdn.portone.io/v2/browser-sdk.js';
+      s.onload = function () { window.PortOne ? ok(window.PortOne) : no(err('결제 모듈을 불러오지 못했어요.')); };
+      s.onerror = function () { no(err('결제 모듈을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')); };
+      document.head.appendChild(s);
+    });
+  }
+  function complete(id) {
+    return api('/api/pay/complete', 'POST', { paymentId: id }).then(function () { write(PKEY, null); return loadMe(); })
+      .then(function () { msg('payMsg', '결제가 완료됐어요! 앱에서 ‘이용권 새로고침’을 누르면 바로 적용돼요.', true); });
+  }
+  $('payBtn').addEventListener('click', function () {
+    var btn = this; btn.disabled = true; msg('payMsg', '');
+    api('/api/pay/prepare', 'POST', { planId: selPlan, methodId: selMethod }).then(function (pr) {
+      if (pr.demo) {
+        if (!confirm('[테스트 결제]\n' + pr.orderName + ' ' + won(pr.amount) + '원\n\n테스트 서버라 실제로 돈이 나가지 않아요. 완료할까요?')) throw err('결제를 취소했어요.', 'CANCEL');
+        return complete(pr.paymentId);
+      }
+      var m = (pub.payment.methods || []).filter(function (x) { return x.id === selMethod; })[0];
+      if (!m || !m.channelKey || !pub.payment.storeId) throw err('이 결제 수단은 아직 준비 중이에요.');
+      write(PKEY, { paymentId: pr.paymentId, at: Date.now() });
+      return loadPortOne().then(function (PortOne) {
+        var req = { storeId: pub.payment.storeId, channelKey: m.channelKey, paymentId: pr.paymentId, orderName: pr.orderName, totalAmount: pr.amount,
+          currency: 'CURRENCY_KRW', payMethod: m.payMethod, customer: pr.customer, redirectUrl: location.origin + '/account.html?payReturn=1' };
+        if (m.payMethod === 'EASY_PAY' && m.easyPayProvider) req.easyPay = { easyPayProvider: m.easyPayProvider };
+        return PortOne.requestPayment(req);
+      }).then(function (res) {
+        if (!res) return;                                   // mobile: the page moves to the PG and comes back
+        if (res.code) { write(PKEY, null); throw err(res.message || '결제가 취소됐어요.', 'CANCEL'); }
+        return complete(pr.paymentId);
+      });
+    }).catch(function (e) { msg('payMsg', e.message); }).then(function () { btn.disabled = false; });
+  });
+  function resumePayment() {
+    var q = new URLSearchParams(location.search);
+    if (!q.get('payReturn') && !q.get('paymentId')) return;
+    history.replaceState(null, '', location.pathname);
+    if (q.get('code')) { write(PKEY, null); msg('payMsg', q.get('message') || '결제가 취소됐어요.'); return; }
+    var id = q.get('paymentId') || (read(PKEY) || {}).paymentId; if (!id || !/^[A-Za-z0-9_-]{4,80}$/.test(id)) return;
+    msg('payMsg', '결제를 확인하는 중…', true);
+    complete(id).catch(function (e) { msg('payMsg', e.message); });
+  }
+
+  // ---- Google / Kakao (accounts made in the app with those buttons have no password) ----
+  ['kakao', 'google'].forEach(function (p) {
+    $(p === 'kakao' ? 'btnKakao' : 'btnGoogle').addEventListener('click', function () { location.href = API + '/api/auth/' + p + '/start?to=web'; });
+  });
+  function socialReturn() {
+    var q = new URLSearchParams(location.search), c = q.get('login'), e = q.get('loginError');
+    if (!c && !e) return null;
+    history.replaceState(null, '', location.pathname);
+    if (e || !/^[A-Za-z0-9_-]{10,64}$/.test(c)) { show('vLogin'); msg('liMsg', '로그인하지 못했어요. 다시 시도해 주세요.'); return Promise.resolve(); }
+    return api('/api/auth/exchange', 'POST', { code: c }).then(setSession, function (er) { show('vLogin'); msg('liMsg', er.message); });
+  }
+
+  // ---- start ----
+  api('/api/public-config').then(function (d) {
+    pub = d; renderPlans();
+    if (d.sms === false) { msg('suMsg', '휴대폰 문자 인증을 준비하고 있어요. 준비되면 바로 가입할 수 있어요.'); msg('rsMsg', '휴대폰 문자 인증을 준비하고 있어요.'); }
+    var lg = d.login || {}; $('btnKakao').hidden = !lg.kakao; $('btnGoogle').hidden = !lg.google; $('social').hidden = !(lg.kakao || lg.google);
+  }).catch(function () {});
+  var sr = socialReturn();
+  if (sr) { /* handled */ }
+  else if (token()) loadMe().then(resumePayment, function () { show('vLogin'); });
+  else show(location.hash === '#signup' ? 'vSignup' : 'vLogin');
+})();
+</script>
+</body>
+</html>
