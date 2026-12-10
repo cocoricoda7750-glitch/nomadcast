@@ -289,6 +289,10 @@
     return api('/api/auth/exchange', 'POST', { code: c }).then(setSession, function (er) { show('vLogin'); msg('liMsg', er.message); });
   }
 
+  // ---- opened as the homepage's login window: 홈 closes it and returns to the homepage ----
+  var POPUP = false; try { POPUP = !!(window.opener && window.opener !== window && window.name === 'ncAccount' && window.opener.location.origin === location.origin); } catch (e) { POPUP = false; }
+  all('a.home').forEach(function (a) { a.addEventListener('click', function (e) { if (!POPUP) return; e.preventDefault(); try { window.opener.focus(); } catch (er) {} window.close(); }); });
+
   // ---- start ----
   api('/api/public-config').then(function (d) {
     pub = d; renderPlans();
