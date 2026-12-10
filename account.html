@@ -113,8 +113,7 @@
       <div class='msg' id='payMsg' role='status'></div>
       <button class='btn pri full' type='button' id='payBtn'>결제하기</button>
       <p class='small'>1회 결제 상품이에요. 자동으로 갱신되거나 결제되지 않아요. 남은 기간이 있으면 그 뒤로 이어서 늘어나요. 모든 금액은 부가세 포함이에요.</p>
-      <p class='small' id='testNote' hidden>테스트 서버예요. 실제로 돈이 나가지 않아요.</p>
-    </div>
+          </div>
     <p class='small' id='lifeNote' hidden>관리자 계정은 평생 이용권이라 구매할 필요가 없어요.</p>
 
     <h2>앱에 적용하기</h2>
@@ -214,8 +213,7 @@
     $('payBtn').textContent = (plan ? won(plan.amount) + '원 ' : '') + '결제하기';
     $('payBtn').disabled = !(pub.payment.methods || []).length;
     if (!(pub.payment.methods || []).length) msg('payMsg', '결제는 곧 열려요. 조금만 기다려 주세요.');
-    $('testNote').hidden = !pub.demo;
-  }
+    }
   function renderHist() {
     var box = $('hist'); box.textContent = '';
     var ST = { PAID: '결제 완료', WAITING_DEPOSIT: '입금 대기', FAILED: '실패', CANCELLED: '취소', MISMATCH: '확인 필요' };
@@ -247,8 +245,7 @@
     var btn = this; btn.disabled = true; msg('payMsg', '');
     api('/api/pay/prepare', 'POST', { planId: selPlan, methodId: selMethod }).then(function (pr) {
       if (pr.demo) {
-        if (!confirm('[테스트 결제]\n' + pr.orderName + ' ' + won(pr.amount) + '원\n\n테스트 서버라 실제로 돈이 나가지 않아요. 완료할까요?')) throw err('결제를 취소했어요.', 'CANCEL');
-        return complete(pr.paymentId);
+        throw err('지금은 결제를 진행할 수 없어요.');
       }
       var m = (pub.payment.methods || []).filter(function (x) { return x.id === selMethod; })[0];
       if (!m || !m.channelKey || !pub.payment.storeId) throw err('이 결제 수단은 아직 준비 중이에요.');
