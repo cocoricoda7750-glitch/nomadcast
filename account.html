@@ -26,7 +26,6 @@
     label{display:block;font-size:14px;font-weight:700;color:var(--muted);margin:12px 0 6px}
     input[type=text],input[type=tel],input[type=password]{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:#0b1322;color:var(--text);padding:0 14px;font-size:16px;font-family:inherit}
     input:focus{outline:2px solid var(--cyan);outline-offset:1px}
-    .row{display:flex;gap:8px}.row input{flex:1}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:48px;padding:0 18px;border-radius:12px;font-weight:800;font-size:15.5px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;font-family:inherit;white-space:nowrap}
     .btn.pri{background:linear-gradient(90deg,var(--cyan),#7aa8ff);color:#04101d;border:0}
     .btn.full{width:100%;margin-top:16px}
@@ -35,9 +34,6 @@
     .links button{background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;padding:4px}
     .msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--red)}
     .msg.ok{color:var(--lime)}
-    .agree{margin-top:14px;display:grid;gap:8px;font-size:14px;color:var(--muted)}
-    .agree label{display:flex;gap:8px;align-items:center;margin:0;font-weight:600}
-    .agree input{width:18px;height:18px;accent-color:var(--cyan)}
     .banner{border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:16px;background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.35);color:#ffe2a6}
     .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .stat div{background:var(--card2);border-radius:14px;padding:12px 14px}
@@ -57,9 +53,11 @@
     .small{font-size:13px;color:var(--muted)}
     .who{display:flex;justify-content:space-between;align-items:center;gap:10px}
     footer{max-width:560px;margin:0 auto;padding:0 18px 40px;font-size:13px;color:var(--muted)}
-    .social .btn.full{margin-top:8px}
     .btn.kakao{background:#FEE500;color:#191600;border:0}
     .btn.google{background:#fff;color:#1f1f1f;border:0}
+    .btn .soc{width:20px;height:20px;margin-right:8px;vertical-align:-4px}
+    .card .btn.full + .btn.full{margin-top:10px}
+    .terms{margin:14px 0 0;text-align:center;line-height:1.6}
     [hidden]{display:none!important}
   </style>
 </head>
@@ -68,66 +66,30 @@
 <main>
   <div class='banner' id='offline' hidden>지금은 회원 서버에 연결할 수 없어요. 잠시 뒤에 다시 시도해 주세요.</div>
 
-  <!-- login -->
+  <!-- login: Kakao / Google only (1.17.0) -->
   <section id='vLogin' hidden>
     <h1>로그인</h1>
-    <p class='sub'>NomadCast 앱과 같은 아이디로 로그인하면 이용권을 구매할 수 있어요.</p>
+    <p class='sub'>NomadCast 앱에서 쓰는 카카오 또는 구글 계정으로 로그인하면 이용권을 구매할 수 있어요. 처음이면 바로 가입돼요.</p>
+    <div class='card'>
+      <button class='btn full kakao' type='button' id='btnKakao'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#191600' d='M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z'/></svg>카카오로 시작하기</button>
+      <button class='btn full google' type='button' id='btnGoogle'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#4285F4' d='M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z'/><path fill='#34A853' d='M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z'/><path fill='#FBBC05' d='M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z'/><path fill='#EA4335' d='M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z'/></svg>구글로 시작하기</button>
+      <div class='msg' id='liMsg' role='status'></div>
+      <p class='small terms'>시작하면 <a href='/terms.html' target='_blank' rel='noopener'>이용약관</a>과 <a href='/privacy.html' target='_blank' rel='noopener'>개인정보처리방침</a>에 동의하는 것으로 봐요. 만 14세 이상만 쓸 수 있어요.</p>
+      <div class='links'><button type='button' data-go='admin'>관리자 로그인</button></div>
+    </div>
+  </section>
+
+  <!-- admin login (id + password) -->
+  <section id='vAdmin' hidden>
+    <h1>관리자 로그인</h1>
     <form class='card' id='fLogin' autocomplete='on'>
-      <label for='liId'>휴대폰 번호</label>
-      <input id='liId' type='text' autocomplete='username' autocapitalize='off' spellcheck='false' placeholder='010-0000-0000' maxlength='20'/>
+      <label for='liId'>관리자 아이디</label>
+      <input id='liId' type='text' autocomplete='username' autocapitalize='off' spellcheck='false' placeholder='아이디' maxlength='20'/>
       <label for='liPw'>비밀번호</label>
       <input id='liPw' type='password' autocomplete='current-password' placeholder='비밀번호'/>
-      <div class='msg' id='liMsg' role='status'></div>
+      <div class='msg' id='adMsg' role='status'></div>
       <button class='btn pri full' type='submit'>로그인</button>
-      <div class='links'><button type='button' data-go='reset'>비밀번호 찾기</button><button type='button' data-go='signup'>회원가입</button></div>
-      <div class='social' id='social' hidden>
-        <p class='small' style='text-align:center;margin:16px 0 8px'>앱에서 카카오·구글로 가입했다면</p>
-        <button class='btn full kakao' type='button' id='btnKakao' hidden>카카오로 로그인</button>
-        <button class='btn full google' type='button' id='btnGoogle' hidden>구글로 로그인</button>
-      </div>
-    </form>
-  </section>
-
-  <!-- signup -->
-  <section id='vSignup' hidden>
-    <h1>회원가입</h1>
-    <p class='sub'>여기서 만든 아이디로 NomadCast 앱에도 로그인할 수 있어요.</p>
-    <form class='card' id='fSignup'>
-      <label for='suName'>이름</label>
-      <input id='suName' type='text' maxlength='20' autocomplete='name' placeholder='이름'/>
-      <label for='suPhone'>휴대폰 번호</label>
-      <div class='row'><input id='suPhone' type='tel' inputmode='numeric' autocomplete='tel' placeholder='010-0000-0000' maxlength='13'/><button class='btn' type='button' id='suSend'>인증번호 받기</button></div>
-      <label for='suCode'>인증번호</label>
-      <input id='suCode' type='tel' inputmode='numeric' autocomplete='one-time-code' maxlength='6' placeholder='6자리'/>
-      <label for='suPw'>비밀번호</label>
-      <input id='suPw' type='password' autocomplete='new-password' placeholder='영문과 숫자를 섞어 8자 이상'/>
-      <div class='agree'>
-        <label><input type='checkbox' id='agAll'/> 모두 동의</label>
-        <label><input type='checkbox' class='ag' id='agTerms'/> (필수) <a href='/terms.html' target='_blank' rel='noopener'>이용약관</a> 동의</label>
-        <label><input type='checkbox' class='ag' id='agPrivacy'/> (필수) <a href='/privacy.html' target='_blank' rel='noopener'>개인정보 수집·이용</a> 동의</label>
-        <label><input type='checkbox' class='ag' id='agAge'/> (필수) 만 14세 이상이에요</label>
-        <label><input type='checkbox' class='ag' id='agMkt'/> (선택) 소식·혜택 받기</label>
-      </div>
-      <div class='msg' id='suMsg' role='status'></div>
-      <button class='btn pri full' type='submit'>가입하기</button>
-      <div class='links'><button type='button' data-go='login'>이미 아이디가 있어요</button></div>
-    </form>
-  </section>
-
-  <!-- password reset -->
-  <section id='vReset' hidden>
-    <h1>비밀번호 찾기</h1>
-    <p class='sub'>가입한 휴대폰 번호로 인증한 뒤 새 비밀번호를 정해요. 다른 기기는 자동으로 로그아웃돼요.</p>
-    <form class='card' id='fReset'>
-      <label for='rsPhone'>휴대폰 번호</label>
-      <div class='row'><input id='rsPhone' type='tel' inputmode='numeric' placeholder='010-0000-0000' maxlength='13'/><button class='btn' type='button' id='rsSend'>인증번호 받기</button></div>
-      <label for='rsCode'>인증번호</label>
-      <input id='rsCode' type='tel' inputmode='numeric' autocomplete='one-time-code' maxlength='6' placeholder='6자리'/>
-      <label for='rsPw'>새 비밀번호</label>
-      <input id='rsPw' type='password' autocomplete='new-password' placeholder='영문과 숫자를 섞어 8자 이상'/>
-      <div class='msg' id='rsMsg' role='status'></div>
-      <button class='btn pri full' type='submit'>비밀번호 바꾸기</button>
-      <div class='links'><button type='button' data-go='login'>로그인으로 돌아가기</button></div>
+      <div class='links'><button type='button' data-go='login'>돌아가기</button></div>
     </form>
   </section>
 
@@ -194,73 +156,25 @@
   }
   function msg(id, t, ok) { $(id).textContent = t || ''; $(id).className = 'msg' + (ok ? ' ok' : ''); }
   function busy(form, on) { all('#' + form + ' button').forEach(function (b) { b.disabled = on; }); }
-  function normPhone(p) { return String(p || '').replace(/[^0-9]/g, ''); }
-  function validPhone(p) { return /^01[016789][0-9]{7,8}$/.test(normPhone(p)); }
-  function fmtPhone(v) { var d = normPhone(v).slice(0, 11); return d.length < 4 ? d : d.length < 8 ? d.slice(0, 3) + '-' + d.slice(3) : d.slice(0, 3) + '-' + d.slice(3, d.length - 4) + '-' + d.slice(-4); }
-  function goodPw(p) { return p.length >= 8 && /[A-Za-z]/.test(p) && /[0-9]/.test(p); }
   function won(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function dateStr(t) { var d = new Date(t); return d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.'; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  function show(v) { ['vLogin', 'vSignup', 'vReset', 'vMy'].forEach(function (id) { $(id).hidden = id !== v; }); window.scrollTo(0, 0); }
-  all('[data-go]').forEach(function (b) { b.addEventListener('click', function () { show({ login: 'vLogin', signup: 'vSignup', reset: 'vReset' }[b.getAttribute('data-go')]); }); });
-  ['suPhone', 'rsPhone'].forEach(function (id) { $(id).addEventListener('input', function () { var v = fmtPhone(this.value); if (v !== this.value) this.value = v; }); });
-  $('liId').addEventListener('input', function () { if (/[A-Za-z_]/.test(this.value)) return; var v = fmtPhone(this.value); if (v !== this.value) this.value = v; });
+  function show(v) { ['vLogin', 'vAdmin', 'vMy'].forEach(function (id) { $(id).hidden = id !== v; }); window.scrollTo(0, 0); }
+  all('[data-go]').forEach(function (b) { b.addEventListener('click', function () { msg('liMsg', ''); msg('adMsg', ''); show({ login: 'vLogin', admin: 'vAdmin' }[b.getAttribute('data-go')]); }); });
 
   function setSession(d) { write(SKEY, { token: d.token, at: Date.now() }); me = d.user; return loadMe(); }
 
-  // ---- login (phone number, or admin id) ----
+  // ---- admin login (id + password). Members use Kakao / Google (1.17.0) ----
   $('fLogin').addEventListener('submit', function (e) {
     e.preventDefault();
-    var id = $('liId').value.trim(), pw = $('liPw').value, adm = /[A-Za-z]/.test(id);
-    if (adm ? !/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(id) : !validPhone(id)) return msg('liMsg', adm ? '아이디를 확인해 주세요.' : '휴대폰 번호를 확인해 주세요.');
-    if (!pw) return msg('liMsg', '비밀번호를 입력해 주세요.');
-    busy('fLogin', true); msg('liMsg', '로그인 중…', true);
-    api('/api/auth/login', 'POST', adm ? { id: id.toLowerCase(), password: pw } : { phone: normPhone(id), password: pw })
-      .then(setSession).then(function () { $('liPw').value = ''; msg('liMsg', ''); }, function (er) { msg('liMsg', er.message); })
+    var id = $('liId').value.trim(), pw = $('liPw').value;
+    if (!/^[A-Za-z][A-Za-z0-9_]{3,19}$/.test(id)) return msg('adMsg', '아이디를 확인해 주세요.');
+    if (!pw) return msg('adMsg', '비밀번호를 입력해 주세요.');
+    busy('fLogin', true); msg('adMsg', '로그인 중…', true);
+    api('/api/auth/login', 'POST', { id: id.toLowerCase(), password: pw })
+      .then(setSession).then(function () { $('liPw').value = ''; msg('adMsg', ''); }, function (er) { msg('adMsg', er.message); })
       .then(function () { busy('fLogin', false); });
-  });
-
-  // ---- SMS code ----
-  function sendCode(phoneId, purpose, msgId, btn) {
-    var p = $(phoneId).value; if (!validPhone(p)) return msg(msgId, '휴대폰 번호를 확인해 주세요.');
-    btn.disabled = true;
-    api('/api/auth/sms/send', 'POST', { phone: normPhone(p), purpose: purpose }).then(function (d) {
-      msg(msgId, '인증번호를 보냈어요. 3분 안에 입력해 주세요.' + (d.devCode ? ' (테스트 서버 인증번호: ' + d.devCode + ')' : ''), true);
-      var n = 60; btn.textContent = n + '초'; var t = setInterval(function () { n--; btn.textContent = n + '초'; if (n <= 0) { clearInterval(t); btn.disabled = false; btn.textContent = '다시 받기'; } }, 1000);
-    }, function (er) { btn.disabled = false; msg(msgId, er.message); });
-  }
-  $('suSend').addEventListener('click', function () { sendCode('suPhone', 'signup', 'suMsg', this); });
-  $('rsSend').addEventListener('click', function () { sendCode('rsPhone', 'reset', 'rsMsg', this); });
-
-  // ---- sign-up ----
-  $('agAll').addEventListener('change', function () { var on = this.checked; all('.ag').forEach(function (x) { x.checked = on; }); });
-  all('.ag').forEach(function (x) { x.addEventListener('change', function () { $('agAll').checked = all('.ag').every(function (y) { return y.checked; }); }); });
-  $('fSignup').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = $('suName').value.trim(), phone = $('suPhone').value, code = $('suCode').value.trim(), pw = $('suPw').value;
-    if (!name) return msg('suMsg', '이름을 입력해 주세요.');
-    if (!validPhone(phone)) return msg('suMsg', '휴대폰 번호를 확인해 주세요.');
-    if (!/^[0-9]{6}$/.test(code)) return msg('suMsg', '인증번호 6자리를 입력해 주세요.');
-    if (!goodPw(pw)) return msg('suMsg', '비밀번호는 영문과 숫자를 섞어 8자 이상으로 해 주세요.');
-    if (!$('agTerms').checked || !$('agPrivacy').checked || !$('agAge').checked) return msg('suMsg', '필수 항목에 동의해 주세요.');
-    busy('fSignup', true); msg('suMsg', '가입하는 중…', true);
-    api('/api/auth/signup', 'POST', { name: name, phone: normPhone(phone), code: code, password: pw, agreeTerms: true, agreePrivacy: true, agreeMarketing: $('agMkt').checked })
-      .then(setSession).then(function () { $('suPw').value = ''; }, function (er) { msg('suMsg', er.message); })
-      .then(function () { busy('fSignup', false); });
-  });
-
-  // ---- password reset ----
-  $('fReset').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var phone = $('rsPhone').value, code = $('rsCode').value.trim(), pw = $('rsPw').value;
-    if (!validPhone(phone)) return msg('rsMsg', '휴대폰 번호를 확인해 주세요.');
-    if (!/^[0-9]{6}$/.test(code)) return msg('rsMsg', '인증번호 6자리를 입력해 주세요.');
-    if (!goodPw(pw)) return msg('rsMsg', '비밀번호는 영문과 숫자를 섞어 8자 이상으로 해 주세요.');
-    busy('fReset', true);
-    api('/api/auth/reset', 'POST', { phone: normPhone(phone), code: code, password: pw })
-      .then(setSession).then(function () { $('rsPw').value = ''; }, function (er) { msg('rsMsg', er.message); })
-      .then(function () { busy('fReset', false); });
   });
 
   // ---- my page ----
@@ -270,7 +184,7 @@
   function renderMe() {
     var u = me || {}, p = u.pass || {}, now = Date.now(), has = (p.until || 0) > now, life = !!p.lifetime;
     $('myName').textContent = (u.name || '회원') + '님';
-    $('myId').textContent = u.username ? '관리자 아이디 ' + u.username : (u.phone || '');
+    $('myId').textContent = u.username ? '관리자 아이디 ' + u.username : (u.providers || []).map(function (p) { return p === 'kakao' ? '카카오 계정' : p === 'google' ? '구글 계정' : p; }).join(' · ');
     $('psName').textContent = has ? (p.planName || '이용권') : '없음';
     $('psDays').textContent = life ? '평생' : has ? Math.ceil((p.until - now) / 864e5) + '일' : '-';
     $('psUntil').textContent = life ? '관리자 계정 · 기간 제한 없음' : has ? dateStr(p.until) + '까지 이용할 수 있어요.' : '이용권이 없어도 무료 테마로 방송할 수 있어요.';
@@ -363,7 +277,10 @@
 
   // ---- Google / Kakao (accounts made in the app with those buttons have no password) ----
   ['kakao', 'google'].forEach(function (p) {
-    $(p === 'kakao' ? 'btnKakao' : 'btnGoogle').addEventListener('click', function () { location.href = API + '/api/auth/' + p + '/start?to=web'; });
+    $(p === 'kakao' ? 'btnKakao' : 'btnGoogle').addEventListener('click', function () {
+      if (pub && pub.login && !pub.login[p]) return msg('liMsg', (p === 'kakao' ? '카카오' : '구글') + ' 로그인을 준비하고 있어요. 조금만 기다려 주세요.');
+      location.href = API + '/api/auth/' + p + '/start?to=web';
+    });
   });
   function socialReturn() {
     var q = new URLSearchParams(location.search), c = q.get('login'), e = q.get('loginError');
@@ -376,13 +293,11 @@
   // ---- start ----
   api('/api/public-config').then(function (d) {
     pub = d; renderPlans();
-    if (d.sms === false) { msg('suMsg', '휴대폰 문자 인증을 준비하고 있어요. 준비되면 바로 가입할 수 있어요.'); msg('rsMsg', '휴대폰 문자 인증을 준비하고 있어요.'); }
-    var lg = d.login || {}; $('btnKakao').hidden = !lg.kakao; $('btnGoogle').hidden = !lg.google; $('social').hidden = !(lg.kakao || lg.google);
   }).catch(function () {});
   var sr = socialReturn();
   if (sr) { /* handled */ }
   else if (token()) loadMe().then(resumePayment, function () { show('vLogin'); });
-  else show(location.hash === '#signup' ? 'vSignup' : 'vLogin');
+  else show('vLogin');
 })();
 </script>
 </body>
