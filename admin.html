@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang='ko'>
+<head>
+  <meta charset='utf-8'/>
+  <meta http-equiv='Content-Security-Policy' content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline'; connect-src https://api.nomadcast.app; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"/>
+  <meta name='referrer' content='no-referrer'/>
+  <meta name='viewport' content='width=device-width, initial-scale=1'/>
+  <meta name='robots' content='noindex, nofollow'/>
+  <meta name='theme-color' content='#070b14'/>
+  <title>NomadCast 회원관리</title>
+  <link href='https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css' rel='stylesheet'/>
+  <style>
+    :root{color-scheme:dark;--bg:#070b14;--card:#111a2b;--card2:#16223a;--line:rgba(140,190,255,.14);--text:#eef3fb;--muted:#9fb0c6;--cyan:#38e1ff;--pink:#ff4fd8;--lime:#b8f56a;--amber:#ffc24b;--red:#ff6b81}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased;font-size:14.5px}
+    a{color:var(--cyan);text-decoration:none}
+    .top{position:sticky;top:0;z-index:5;background:rgba(7,11,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .top .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;height:58px;padding:0 18px}
+    .logo{font-weight:900;font-size:19px;color:var(--text)} .logo span{background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .ttl{font-weight:800;color:var(--lime);border:1px solid rgba(184,245,106,.4);background:rgba(184,245,106,.1);padding:3px 10px;border-radius:999px;font-size:13px}
+    .grow{flex:1} .who{color:var(--muted);font-size:13px}
+    main{max-width:1240px;margin:0 auto;padding:20px 18px 60px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border-radius:10px;font-weight:800;font-size:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;font-family:inherit;white-space:nowrap}
+    .btn.pri{background:linear-gradient(90deg,var(--cyan),#7aa8ff);color:#04101d;border:0}
+    .btn.warn{border-color:rgba(255,107,129,.5);color:#ffb3bf}
+    .btn:disabled{opacity:.5;cursor:default}
+    .cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+    .cards div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+    .cards small{display:block;color:var(--muted);font-weight:700;font-size:12.5px}.cards b{font-size:24px}
+    .tabs{display:flex;gap:6px;margin-bottom:12px}
+    .tabs button{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-weight:800;font-family:inherit;cursor:pointer}
+    .tabs button.on{background:var(--card2);color:var(--text);border-color:var(--cyan)}
+    .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    input,select,textarea{border-radius:10px;border:1px solid var(--line);background:#0b1322;color:var(--text);padding:0 12px;height:38px;font-size:14px;font-family:inherit}
+    textarea{height:auto;padding:10px 12px;width:100%;resize:vertical}
+    input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan);outline-offset:1px}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:auto}
+    table{width:100%;border-collapse:collapse;min-width:900px}
+    th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{color:var(--muted);font-size:12.5px;font-weight:800;background:var(--card2);position:sticky;top:0}
+    tbody tr.click{cursor:pointer} tbody tr.click:hover{background:rgba(56,225,255,.06)}
+    .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(255,255,255,.07);color:var(--muted);margin-right:4px}
+    .tag.k{background:#FEE500;color:#191600}.tag.g{background:#fff;color:#1f1f1f}.tag.a{background:rgba(184,245,106,.15);color:var(--lime)}
+    .tag.on{background:rgba(56,225,255,.15);color:var(--cyan)}.tag.soon{background:rgba(255,194,75,.15);color:var(--amber)}.tag.red{background:rgba(255,107,129,.15);color:var(--red)}
+    .muted{color:var(--muted)} .small{font-size:12.5px;color:var(--muted)}
+    .empty{padding:30px;text-align:center;color:var(--muted)}
+    .gate{max-width:460px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;padding:40px 14px;overflow:auto;z-index:20}
+    .sheet{background:var(--card);border:1px solid var(--line);border-radius:20px;width:100%;max-width:760px;padding:22px}
+    .sheet h2{margin:0 0 4px;font-size:21px} .sheet h3{margin:20px 0 8px;font-size:15px}
+    .kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px}.kv span:nth-child(odd){color:var(--muted)}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .list .it{padding:9px 0;border-bottom:1px solid var(--line);font-size:13.5px}.list .it:last-child{border-bottom:0}
+    .msg{min-height:20px;font-size:13px;color:var(--lime);margin-top:6px}.msg.err{color:var(--red)}
+    [hidden]{display:none!important}
+    @media (max-width:820px){.cards{grid-template-columns:repeat(2,1fr)}.top .who{display:none}}
+  </style>
+</head>
+<body>
+<header class='top'><div class='in'><a class='logo' href='/'>nomad<span>cast</span></a><span class='ttl'>회원관리</span><span class='grow'></span><span class='who' id='who'></span><button class='btn' id='reload' type='button'>새로고침</button><a class='btn' href='/'>홈</a></div></header>
+<main>
+  <div class='gate' id='gate' hidden>
+    <h2 style='margin-top:0'>관리자만 볼 수 있어요</h2>
+    <p class='muted' id='gateMsg'>관리자 아이디로 로그인한 뒤 다시 열어 주세요.</p>
+    <a class='btn pri' href='/account.html#admin'>관리자 로그인</a>
+  </div>
+  <div id='app' hidden>
+    <div class='cards'>
+      <div><small>전체 회원</small><b id='cAll'>-</b></div>
+      <div><small>이용권 이용 중</small><b id='cOn'>-</b></div>
+      <div><small>5일 안에 만료</small><b id='cSoon'>-</b></div>
+      <div><small>오늘 가입</small><b id='cToday'>-</b></div>
+      <div><small>환불 대기</small><b id='cRf'>-</b></div>
+    </div>
+    <div class='tabs' role='tablist'>
+      <button type='button' class='on' data-tab='users'>회원</button>
+      <button type='button' data-tab='refunds'>환불 신청 <span id='tRf'></span></button>
+      <button type='button' data-tab='audit'>작업 기록</button>
+    </div>
+    <section data-panel='users'>
+      <div class='bar'>
+        <input id='q' type='search' placeholder='이름 · 이메일 · 회원번호 검색' style='flex:1;min-width:220px'/>
+        <select id='flt' aria-label='보기'>
+          <option value='all'>전체</option><option value='on'>이용권 있음</option><option value='off'>이용권 없음</option><option value='soon'>5일 안에 만료</option><option value='refund'>환불 대기 있음</option><option value='admin'>관리자</option>
+        </select>
+        <select id='srt' aria-label='정렬'>
+          <option value='new'>가입 최신순</option><option value='login'>최근 로그인순</option><option value='pass'>이용권 만료 빠른순</option><option value='paid'>결제 금액순</option>
+        </select>
+      </div>
+      <div class='box'><table><thead><tr><th>이름</th><th>로그인</th><th>이메일</th><th>가입일</th><th>최근 로그인</th><th>이용권</th><th>결제</th><th>환불</th><th>메모</th></tr></thead><tbody id='uBody'></tbody></table></div>
+      <p class='small' id='uCount'></p>
+    </section>
+    <section data-panel='refunds' hidden>
+      <div class='bar'><select id='rfFlt' aria-label='환불 상태'><option value='requested'>접수됨(처리 대기)</option><option value='all'>전체</option><option value='approved'>승인</option><option value='done'>환불 완료</option><option value='rejected'>반려</option></select></div>
+      <div class='box'><table><thead><tr><th>신청일</th><th>회원</th><th>결제</th><th>사유</th><th>상태 · 답변</th></tr></thead><tbody id='rBody'></tbody></table></div>
+      <p class='small'>환불 승인 후 실제 결제 취소는 결제 대행사(포트원) 관리자 화면에서 해요. 이용권 기간은 회원을 눌러 조정해요. 답변은 회원의 앱·홈페이지 환불 신청 내역에 보여요.</p>
+    </section>
+    <section data-panel='audit' hidden>
+      <div class='box'><table><thead><tr><th>시각</th><th>관리자</th><th>작업</th><th>대상</th><th>내용</th></tr></thead><tbody id='aBody'></tbody></table></div>
+    </section>
+  </div>
+</main>
+
+<div class='modal' id='dlg' hidden>
+  <div class='sheet' role='dialog' aria-modal='true' aria-labelledby='dName'>
+    <div class='row' style='justify-content:space-between'><h2 id='dName'>회원</h2><button class='btn' type='button' id='dClose'>닫기</button></div>
+    <p class='small' id='dSub'></p>
+    <div class='kv' id='dKv'></div>
+    <div id='passBox'>
+      <h3>이용권 기간 조정 <span class='small' id='ownerOnly'></span></h3>
+      <div class='row'>
+        <button class='btn' type='button' data-add='7'>+7일</button><button class='btn' type='button' data-add='30'>+30일</button><button class='btn' type='button' data-add='90'>+90일</button>
+        <input id='dDays' type='number' min='-3650' max='3650' placeholder='일수 (빼려면 -)' style='width:150px'/><button class='btn pri' type='button' id='dApply'>적용</button>
+        <button class='btn warn' type='button' id='dEnd'>이용권 종료</button>
+      </div>
+    </div>
+    <h3>관리자 메모</h3>
+    <textarea id='dMemo' rows='3' maxlength='500' placeholder='회원에게 보이지 않아요'></textarea>
+    <div class='row' style='margin-top:6px'><button class='btn' type='button' id='dMemoSave'>메모 저장</button></div>
+    <div class='msg' id='dMsg' role='status'></div>
+    <h3>결제 내역</h3><div class='list' id='dPays'></div>
+    <h3>환불 신청</h3><div class='list' id='dRfs'></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://api.nomadcast.app', SKEY = 'nc.web.session';
+  var $ = function (id) { return document.getElementById(id); };
+  var all = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  function tok() { try { var s = JSON.parse(localStorage.getItem(SKEY) || 'null'); return s && typeof s.token === 'string' ? s.token : ''; } catch (e) { return ''; } }
+  function api(path, method, data) {
+    return fetch(API + path, { method: method || 'GET', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok() }, body: data ? JSON.stringify(data) : undefined, credentials: 'omit', cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (r.ok) return d; var e = new Error((d.error && d.error.message) || '요청을 처리하지 못했어요.'); e.status = r.status; throw e; }); },
+        function () { throw new Error('서버에 연결하지 못했어요.'); });
+  }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = String(text); return e; }
+  function d8(ms, time) { if (!ms) return '-'; var d = new Date(ms), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + (time ? ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) : ''); }
+  function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  var PROV = { kakao: ['카카오', 'k'], google: ['구글', 'g'] };
+  var RS = { requested: '접수됨', approved: '승인', rejected: '반려', done: '환불 완료' };
+  var ACT = { memo: '메모', pass: '이용권 조정', 'pass-end': '이용권 종료', refund: '환불 처리' };
+  var DAY = 864e5, users = [], me = null, now = Date.now(), cur = null;
+
+  function gate(msg) { $('app').hidden = true; $('gate').hidden = false; if (msg) $('gateMsg').textContent = msg; }
+  function load() {
+    if (!tok()) return gate();
+    return api('/api/admin/users').then(function (d) {
+      users = d.users || []; me = d.me || {}; now = d.now || Date.now();
+      $('gate').hidden = true; $('app').hidden = false;
+      $('who').textContent = (me.name || me.username) + ' · ' + (me.role === 'owner' ? '최고관리자' : '부관리자');
+      summary(d); renderUsers();
+      if (!$('dlg').hidden && cur) api('/api/admin/users/' + encodeURIComponent(cur)).then(fillUser, function () {});
+      return loadRefunds();
+    }, function (e) { gate(e.status === 403 ? '관리자 계정이 아니에요. 관리자 아이디로 로그인해 주세요.' : e.status === 401 ? '로그인이 끝났어요. 다시 로그인해 주세요.' : e.message); });
+  }
+  function passState(u) { if (u.lifetime) return ['평생', 'a']; if (!u.passUntil || u.passUntil <= now) return ['없음', '']; var left = Math.ceil((u.passUntil - now) / DAY); return [left + '일 남음', left <= 5 ? 'soon' : 'on']; }
+  function summary(d) {
+    var today = new Date(now); today.setHours(0, 0, 0, 0);
+    var mem = users.filter(function (u) { return !u.role; });
+    $('cAll').textContent = mem.length;
+    $('cOn').textContent = mem.filter(function (u) { return u.passUntil > now; }).length;
+    $('cSoon').textContent = mem.filter(function (u) { return u.passUntil > now && u.passUntil - now <= 5 * DAY; }).length;
+    $('cToday').textContent = mem.filter(function (u) { return u.createdAt >= today.getTime(); }).length;
+    $('cRf').textContent = d.refundOpen || 0; $('tRf').textContent = d.refundOpen ? '(' + d.refundOpen + ')' : '';
+  }
+  function renderUsers() {
+    var q = $('q').value.trim().toLowerCase(), f = $('flt').value, s = $('srt').value;
+    var list = users.filter(function (u) {
+      if (q && (u.name + ' ' + u.email + ' ' + u.id + ' ' + u.username).toLowerCase().indexOf(q) < 0) return false;
+      if (f === 'on') return u.passUntil > now; if (f === 'off') return !(u.passUntil > now);
+      if (f === 'soon') return !u.lifetime && u.passUntil > now && u.passUntil - now <= 5 * DAY;
+      if (f === 'refund') return u.refundOpen > 0; if (f === 'admin') return !!u.role;
+      return true;
+    });
+    list.sort(function (a, b) {
+      if (s === 'login') return (b.lastLoginAt || 0) - (a.lastLoginAt || 0);
+      if (s === 'pass') { var x = a.passUntil > now ? a.passUntil : Infinity, y = b.passUntil > now ? b.passUntil : Infinity; return x - y; }
+      if (s === 'paid') return (b.paid || 0) - (a.paid || 0);
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    var tb = $('uBody'); tb.textContent = '';
+    if (!list.length) { var tr0 = el('tr'), td0 = el('td', 'empty', '해당하는 회원이 없어요.'); td0.colSpan = 9; tr0.appendChild(td0); tb.appendChild(tr0); }
+    list.forEach(function (u) {
+      var tr = el('tr', 'click'); tr.tabIndex = 0;
+      var n = el('td'); n.appendChild(el('b', '', u.name || '(이름 없음)')); n.appendChild(el('div', 'small', u.username ? '관리자 ' + u.username : u.id)); tr.appendChild(n);
+      var p = el('td'); if (u.role) p.appendChild(el('span', 'tag a', u.role === 'owner' ? '최고관리자' : '부관리자')); (u.providers || []).forEach(function (x) { var m = PROV[x] || [x, '']; p.appendChild(el('span', 'tag ' + m[1], m[0])); }); tr.appendChild(p);
+      tr.appendChild(el('td', '', u.email || '-'));
+      tr.appendChild(el('td', '', d8(u.createdAt)));
+      tr.appendChild(el('td', '', d8(u.lastLoginAt, true)));
+      var ps = passState(u), pt = el('td'); pt.appendChild(el('span', 'tag ' + ps[1], ps[0])); if (u.passUntil > now && !u.lifetime) pt.appendChild(el('div', 'small', d8(u.passUntil) + '까지')); tr.appendChild(pt);
+      tr.appendChild(el('td', '', u.payCount ? won(u.paid) + ' (' + u.payCount + '건)' : '-'));
+      var rf = el('td'); if (u.refundOpen) rf.appendChild(el('span', 'tag red', u.refundOpen + '건 대기')); else rf.textContent = '-'; tr.appendChild(rf);
+      tr.appendChild(el('td', 'small', u.memo ? u.memo.slice(0, 30) + (u.memo.length > 30 ? '…' : '') : ''));
+      tr.addEventListener('click', function () { openUser(u.id); });
+      tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') openUser(u.id); });
+      tb.appendChild(tr);
+    });
+    $('uCount').textContent = list.length + '명 표시 · 전체 ' + users.length + '명 (관리자 포함)';
+  }
+  ['q', 'flt', 'srt'].forEach(function (id) { $(id).addEventListener(id === 'q' ? 'input' : 'change', renderUsers); });
+
+  // ---- member detail ----
+  function dmsg(t, err) { $('dMsg').textContent = t || ''; $('dMsg').className = 'msg' + (err ? ' err' : ''); }
+  function openUser(id) {
+    cur = id; dmsg('');
+    return api('/api/admin/users/' + encodeURIComponent(id)).then(function (d) { fillUser(d); $('dlg').hidden = false; }, function (e) { alert(e.message); });
+  }
+  function fillUser(d) {
+    var u = d.user, ps = passState(u);
+    $('dName').textContent = u.name || '(이름 없음)';
+    $('dSub').textContent = u.id + (u.username ? ' · 관리자 ' + u.username : '');
+    var kv = $('dKv'); kv.textContent = '';
+    [['로그인', (u.providers || []).map(function (x) { return (PROV[x] || [x])[0]; }).join(', ') || (u.role ? '관리자 아이디' : '-')], ['이메일', u.email || '-'], ['가입일', d8(u.createdAt, true)], ['최근 로그인', d8(u.lastLoginAt, true)],
+     ['이용권', ps[0] + (u.passUntil > now && !u.lifetime ? ' · ' + d8(u.passUntil, true) + '까지' : '') + (u.passPlan ? ' · ' + u.passPlan : '')], ['AI 상담', '오늘 ' + d.ai.today + '번 · 저장된 메시지 ' + d.ai.messages + '개']]
+      .forEach(function (r) { kv.appendChild(el('span', '', r[0])); kv.appendChild(el('span', '', r[1])); });
+    $('dMemo').value = u.memo || '';
+    var owner = me && me.role === 'owner';
+    $('passBox').hidden = !!u.lifetime;
+    all('#passBox button, #passBox input').forEach(function (b) { b.disabled = !owner; });
+    $('ownerOnly').textContent = owner ? '' : '(최고관리자만 바꿀 수 있어요)';
+    var pl = $('dPays'); pl.textContent = '';
+    if (!d.payments.length) pl.appendChild(el('div', 'small', '결제 내역이 없어요.'));
+    d.payments.forEach(function (p) { pl.appendChild(el('div', 'it', d8(p.paidAt || p.createdAt, true) + ' · ' + p.planName + ' · ' + won(p.amount) + ' · ' + (p.methodName || '') + ' · ' + p.status)); });
+    var rl = $('dRfs'); rl.textContent = '';
+    if (!d.refunds.length) rl.appendChild(el('div', 'small', '환불 신청이 없어요.'));
+    d.refunds.forEach(function (r) { var it = el('div', 'it'); it.appendChild(el('b', '', RS[r.status] || r.status)); it.appendChild(document.createTextNode(' · ' + d8(r.createdAt, true) + (r.planName ? ' · ' + r.planName + ' ' + won(r.amount) : '') + ' · ' + r.reason)); if (r.answer) it.appendChild(el('div', 'small', '답변: ' + r.answer)); rl.appendChild(it); });
+  }
+  function change(data, okMsg) {
+    if (!cur) return;
+    return api('/api/admin/users/' + encodeURIComponent(cur), 'POST', data).then(function (d) { fillUser(d); dmsg(okMsg); return load(); }, function (e) { dmsg(e.message, true); });
+  }
+  all('[data-add]').forEach(function (b) { b.addEventListener('click', function () { var n = Number(b.getAttribute('data-add')); if (confirm('이용권을 ' + n + '일 늘릴까요?')) change({ addDays: n }, n + '일 늘렸어요.'); }); });
+  $('dApply').addEventListener('click', function () { var n = Math.round(Number($('dDays').value)); if (!n) return dmsg('일수를 넣어 주세요.', true); if (confirm('이용권을 ' + (n > 0 ? n + '일 늘릴까요?' : -n + '일 줄일까요?'))) change({ addDays: n }, '이용권 기간을 바꿨어요.').then(function () { $('dDays').value = ''; }); });
+  $('dEnd').addEventListener('click', function () { if (confirm('이 회원의 이용권을 지금 끝낼까요? (환불 처리 후에 써요)')) change({ endPass: true }, '이용권을 끝냈어요.'); });
+  $('dMemoSave').addEventListener('click', function () { change({ memo: $('dMemo').value }, '메모를 저장했어요.'); });
+  $('dClose').addEventListener('click', function () { $('dlg').hidden = true; cur = null; });
+  $('dlg').addEventListener('click', function (e) { if (e.target === $('dlg')) { $('dlg').hidden = true; cur = null; } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('dlg').hidden) { $('dlg').hidden = true; cur = null; } });
+
+  // ---- refunds ----
+  var refunds = [];
+  function loadRefunds() { return api('/api/admin/refunds').then(function (d) { refunds = d.refunds || []; renderRefunds(); }, function () {}); }
+  function renderRefunds() {
+    var f = $('rfFlt').value, tb = $('rBody'); tb.textContent = '';
+    var list = refunds.filter(function (r) { return f === 'all' || r.status === f; });
+    if (!list.length) { var tr0 = el('tr'), td0 = el('td', 'empty', '해당하는 환불 신청이 없어요.'); td0.colSpan = 5; tr0.appendChild(td0); tb.appendChild(tr0); }
+    list.forEach(function (r) {
+      var tr = el('tr');
+      tr.appendChild(el('td', '', d8(r.createdAt, true)));
+      var u = el('td'); var a = el('a', '', r.userName || '-'); a.href = '#'; a.addEventListener('click', function (e) { e.preventDefault(); openUser(r.userId); }); u.appendChild(a); u.appendChild(el('div', 'small', r.userEmail || '')); u.appendChild(el('div', 'small', r.from === 'app' ? '앱에서 신청' : '홈페이지에서 신청')); tr.appendChild(u);
+      tr.appendChild(el('td', '', r.planName ? r.planName + ' · ' + won(r.amount) : '결제 지정 없음'));
+      tr.appendChild(el('td', '', r.reason));
+      var c = el('td'), sel = el('select'); Object.keys(RS).forEach(function (k) { var o = el('option', '', RS[k]); o.value = k; if (k === r.status) o.selected = true; sel.appendChild(o); });
+      var ans = el('input'); ans.placeholder = '회원에게 보일 답변'; ans.value = r.answer || ''; ans.maxLength = 500; ans.style.width = '100%'; ans.style.marginTop = '6px';
+      var sv = el('button', 'btn pri', '저장'); sv.type = 'button'; sv.style.marginTop = '6px';
+      var ms = el('div', 'small', r.by ? '처리: ' + r.by + ' · ' + d8(r.doneAt, true) : '');
+      sv.addEventListener('click', function () { sv.disabled = true; api('/api/admin/refunds/' + encodeURIComponent(r.id), 'POST', { status: sel.value, answer: ans.value }).then(function () { ms.textContent = '저장했어요.'; return load(); }, function (e) { ms.textContent = e.message; }).then(function () { sv.disabled = false; }); });
+      c.appendChild(sel); c.appendChild(ans); c.appendChild(sv); c.appendChild(ms); tr.appendChild(c);
+      tb.appendChild(tr);
+    });
+  }
+  $('rfFlt').addEventListener('change', renderRefunds);
+
+  // ---- audit ----
+  function loadAudit() {
+    return api('/api/admin/audit').then(function (d) {
+      var tb = $('aBody'); tb.textContent = '';
+      var list = d.audit || [];
+      if (!list.length) { var tr0 = el('tr'), td0 = el('td', 'empty', '아직 기록이 없어요.'); td0.colSpan = 5; tr0.appendChild(td0); tb.appendChild(tr0); }
+      list.forEach(function (x) { var tr = el('tr'), u = users.filter(function (y) { return y.id === x.target; })[0];
+        [d8(x.at, true), x.by, ACT[x.act] || x.act, u ? u.name + ' (' + x.target + ')' : x.target, x.detail].forEach(function (v) { tr.appendChild(el('td', '', v)); }); tb.appendChild(tr); });
+    }, function () {});
+  }
+
+  // ---- tabs ----
+  all('[data-tab]').forEach(function (b) { b.addEventListener('click', function () {
+    all('[data-tab]').forEach(function (x) { x.classList.toggle('on', x === b); });
+    var t = b.getAttribute('data-tab'); all('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t; });
+    if (t === 'audit') loadAudit(); if (t === 'refunds') loadRefunds();
+  }); });
+  $('reload').addEventListener('click', function () { load(); });
+  load();
+})();
+</script>
+</body>
+</html>
