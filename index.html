@@ -157,7 +157,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 footer a{color:var(--text)}
 /* download */
 .navlog{margin-left:auto;color:var(--text);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.04)}
-.navlog+.navdl{margin-left:0}
+.navlog+.navbuy,.navbuy+.navdl,.navlog+.navdl{margin-left:0}
+.navbuy{background:linear-gradient(90deg,#ff4fd8,#9b7bff);color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
 .navdl{margin-left:auto;background:linear-gradient(90deg,var(--cyan),#7aa8ff);color:#04101d;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
 .nav ul{margin-left:14px}
 .btn.dl{background:linear-gradient(90deg,var(--cyan),#7aa8ff);color:#04101d;border:0;padding:12px 22px 12px 16px;box-shadow:0 10px 30px rgba(56,225,255,.28)}
@@ -196,7 +197,7 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
  html{scroll-padding-top:112px}
  .nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:4px 12px}
  .nav .navlog{margin-left:auto}
-.nav .navdl{margin-left:0}
+.nav .navdl,.nav .navbuy{margin-left:0}
  .nav .yt{margin-left:0}
  .nav ul{order:3;width:100%;margin:0 -4px;padding:0 0 8px}
  .nav li a{padding:6px 10px;font-size:13.5px;background:rgba(255,255,255,.05)}
@@ -205,7 +206,7 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
  .wrap{width:calc(100% - 28px)}
  .logo .mk{width:30px;height:30px}
  .logo .tx{height:22px}
- .nav .navdl,.nav .yt,.nav .navlog{padding:7px 11px;font-size:13px}
+ .nav .navdl,.nav .yt,.nav .navlog,.nav .navbuy{padding:7px 11px;font-size:13px}
  .cta .btn{width:100%;justify-content:center}
  .dlbox{padding:20px 16px}
  .dlbox .btn.dl{width:100%;justify-content:center}
@@ -255,6 +256,7 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
       <li><a href='#faq'>FAQ</a></li>
     </ul>
     <a class='navlog' href='/account.html' id='navLog'>로그인</a>
+<a class='navbuy' href='/account.html' id='navBuy'>이용권 구매</a>
     <a class='navdl' data-dl='1' href='#download'>⬇ 다운로드</a>
     <a class='yt' href='https://www.youtube.com/@%EB%85%B8%EB%A7%88%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%8D%94' rel='noopener' target='_blank'>▶ 유튜브</a>
   </div>
@@ -586,7 +588,9 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
     if(tok()){ if(window.confirm('로그아웃할까요?')) logout(); }
     else open();
   });
-  if(cta) cta.addEventListener('click',function(e){ e.preventDefault(); if(!tok()) open(); else if(!popup('/account.html')) location.href='/account.html'; });
+  function buy(e){ e.preventDefault(); if(!tok()) open(); else if(!popup('/account.html')) location.href='/account.html'; }
+  if(cta) cta.addEventListener('click',buy);
+  var nb=document.getElementById('navBuy'); if(nb) nb.addEventListener('click',buy);
   var bs=lg.querySelectorAll('[data-social]');
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click',function(){
     var p=this.getAttribute('data-social'); if(p!=='kakao'&&p!=='google') return;
