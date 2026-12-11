@@ -1,0 +1,9 @@
+# NomadCast (www.nomadcast.app)
+User-agent: *
+Allow: /
+# 관리자 화면은 검색에 필요 없어요
+Disallow: /admin.html
+Disallow: /README.md
+# 회원 화면(account.html)은 막지 않아요: 페이지 안의 noindex 표시를 검색엔진이 읽어야 검색 결과에서 빠져요
+
+Sitemap: https://www.nomadcast.app/sitemap.xml
