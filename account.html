@@ -223,7 +223,7 @@
     pub.plans.forEach(function (p) {
       var months = Math.round(p.days / 30), save = monthly * months - p.amount;
       var b = el('button', 'plan' + (p.id === selPlan ? ' on' : '')); b.type = 'button'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', String(p.id === selPlan));
-      var t = el('span', 't'); t.appendChild(el('b', '', p.name)); t.appendChild(el('span', '', p.days + '일' + (save > 0 ? ' · 월 ' + won(Math.round(p.amount / months / 10) * 10) + '원꼴 · ' + won(save) + '원 할인' : ' · 모든 기능')));
+      var t = el('span', 't'); t.appendChild(el('b', '', p.name)); t.appendChild(el('span', '', p.days + '일' + (save > 0 ? ' · 월 ' + won(Math.round(p.amount / months)) + '원꼴 · ' + won(save) + '원 절약 (약 ' + Math.round(save * 100 / (monthly * months)) + '% 할인)' : ' · 모든 기능')));
       b.appendChild(t); b.appendChild(el('span', 'p', won(p.amount) + '원'));
       b.addEventListener('click', function () { selPlan = p.id; renderPlans(); });
       box.appendChild(b);
