@@ -68,14 +68,14 @@
   </style>
 </head>
 <body>
-<header class='top'><div class='in'><a class='logo' href='/'>nomad<span>cast</span></a><a class='home' href='/' aria-label='홈으로'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/></svg><span>홈</span></a></div></header>
+<header class='top'><div class='in'><a class='logo' href='/'>nomad<span>cast</span></a><span data-langsw style='margin-left:auto;margin-right:8px'></span><a class='home' href='/' aria-label='홈으로'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/></svg><span>홈</span></a></div></header>
 <main>
   <div class='banner' id='offline' hidden>지금은 회원 서버에 연결할 수 없어요. 잠시 뒤에 다시 시도해 주세요.</div>
 
   <!-- login: Kakao / Google only (1.17.0) -->
   <section id='vLogin' hidden>
     <h1>로그인</h1>
-    <p class='sub'>NomadCast 앱에서 쓰는 카카오 또는 구글 계정으로 로그인하면 이용권을 구매할 수 있어요. 처음이면 바로 가입돼요.</p>
+    <p class='sub'>NomadCast 앱에서 쓰는 카카오 또는 구글 계정으로 로그인하면 내 이용권과 결제·환불 내역을 볼 수 있어요. 처음이면 바로 가입돼요.</p>
     <div class='card'>
       <button class='btn full kakao' type='button' id='btnKakao'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#191600' d='M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z'/></svg>카카오로 시작하기</button>
       <button class='btn full google' type='button' id='btnGoogle'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#4285F4' d='M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z'/><path fill='#34A853' d='M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z'/><path fill='#FBBC05' d='M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z'/><path fill='#EA4335' d='M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z'/></svg>구글로 시작하기</button>
@@ -113,13 +113,9 @@
 
     <div id='buyBox'>
       <h2>이용권 구매</h2>
-      <div class='plans' id='plans'></div>
-      <h2>결제 수단</h2>
-      <div class='methods' id='methods'></div>
-      <div class='msg' id='payMsg' role='status'></div>
-      <button class='btn pri full' type='button' id='payBtn'>결제하기</button>
-      <p class='small'>1회 결제 상품이에요. 자동으로 갱신되거나 결제되지 않아요. 남은 기간이 있으면 그 뒤로 이어서 늘어나요. 모든 금액은 부가세 포함이에요.</p>
-          </div>
+      <div class='card'><b>이용권 구매는 준비 중이에요</b><p class='small' style='margin:6px 0 0'>지금은 구매할 수 없어요. 준비가 끝나면 앱의 이용권 탭에서 Google Play 결제로 구매할 수 있어요. 그동안 무료 테마로 방송할 수 있어요.</p></div>
+      <div hidden aria-hidden='true'><div class='plans' id='plans'></div><div class='methods' id='methods'></div><div class='msg' id='payMsg' role='status'></div><button class='btn pri full' type='button' id='payBtn' disabled>결제하기</button></div>
+    </div>
     <p class='small' id='lifeNote' hidden>관리자 계정은 평생 이용권이라 구매할 필요가 없어요.</p>
 
     <h2>앱에 적용하기</h2>
@@ -353,5 +349,6 @@
   else show(location.hash === '#admin' ? 'vAdmin' : 'vLogin');
 })();
 </script>
+<script src='/lang.js'></script>
 </body>
 </html>
