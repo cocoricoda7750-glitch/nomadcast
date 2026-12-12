@@ -76,6 +76,7 @@
       <button type='button' class='on' data-tab='users'>회원</button>
       <button type='button' data-tab='refunds'>환불 신청 <span id='tRf'></span></button>
       <button type='button' data-tab='audit'>작업 기록</button>
+      <button type='button' data-tab='sec'>보안</button>
     </div>
     <section data-panel='users'>
       <div class='bar'>
@@ -94,6 +95,25 @@
       <div class='bar'><select id='rfFlt' aria-label='환불 상태'><option value='requested'>접수됨(처리 대기)</option><option value='all'>전체</option><option value='approved'>승인</option><option value='done'>환불 완료</option><option value='rejected'>반려</option></select></div>
       <div class='box'><table><thead><tr><th>신청일</th><th>회원</th><th>결제</th><th>사유</th><th>상태 · 답변</th></tr></thead><tbody id='rBody'></tbody></table></div>
       <p class='small'>환불 승인 후 실제 결제 취소는 결제 대행사(포트원) 관리자 화면에서 해요. 이용권 기간은 회원을 눌러 조정해요. 답변은 회원의 앱·홈페이지 환불 신청 내역에 보여요.</p>
+    </section>
+    <section data-panel='sec' hidden>
+      <div class='box' style='padding:16px'>
+        <h3 style='margin-top:0'>2단계 인증 (내 관리자 계정)</h3>
+        <p class='small'>켜 두면 관리자 로그인할 때 비밀번호와 함께 인증 앱(Google OTP, Microsoft Authenticator 등)의 6자리 코드를 넣어요. 비밀번호가 새어 나가도 남이 로그인할 수 없어요. 관리자 화면은 보안을 위해 12시간마다 다시 로그인해야 해요.</p>
+        <p id='tfState' class='small'></p>
+        <div id='tfSetup' hidden>
+          <p class='small'>1) 인증 앱에서 [키 입력]을 고르고 아래 키를 넣어 주세요. (계정 이름: NomadCast)</p>
+          <p><b id='tfKey' style='font-family:monospace;letter-spacing:1px;word-break:break-all'></b></p>
+          <p class='small'>2) 인증 앱에 보이는 6자리 코드를 넣고 [켜기]를 눌러 주세요.</p>
+        </div>
+        <div class='row'>
+          <input id='tfCode' type='text' inputmode='numeric' maxlength='6' placeholder='6자리 코드' style='width:140px' hidden/>
+          <button class='btn' type='button' id='tfStart'>2단계 인증 설정</button>
+          <button class='btn pri' type='button' id='tfOn' hidden>켜기</button>
+          <button class='btn warn' type='button' id='tfOff' hidden>끄기</button>
+        </div>
+        <div class='msg' id='tfMsg' role='status'></div>
+      </div>
     </section>
     <section data-panel='audit' hidden>
       <div class='box'><table><thead><tr><th>시각</th><th>관리자</th><th>작업</th><th>대상</th><th>내용</th></tr></thead><tbody id='aBody'></tbody></table></div>
@@ -132,7 +152,7 @@
   function tok() { try { var s = JSON.parse(localStorage.getItem(SKEY) || 'null'); return s && typeof s.token === 'string' ? s.token : ''; } catch (e) { return ''; } }
   function api(path, method, data) {
     return fetch(API + path, { method: method || 'GET', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok() }, body: data ? JSON.stringify(data) : undefined, credentials: 'omit', cache: 'no-store' })
-      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (r.ok) return d; var e = new Error((d.error && d.error.message) || '요청을 처리하지 못했어요.'); e.status = r.status; throw e; }); },
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (r.ok) return d; var e = new Error((d.error && d.error.message) || '요청을 처리하지 못했어요.'); e.status = r.status; e.code = d.error && d.error.code; if (e.code === 'REAUTH') { try { localStorage.removeItem(SKEY); } catch (x) {} $('app').hidden = true; $('gate').hidden = false; $('gateMsg').textContent = e.message; } throw e; }); },
         function () { throw new Error('서버에 연결하지 못했어요.'); });
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = String(text); return e; }
@@ -282,6 +302,19 @@
   }); });
   $('reload').addEventListener('click', function () { load(); });
   load();
+  // ---- 1.37.3: 2-step sign-in ----
+  function tfMsg(t, bad) { $('tfMsg').textContent = t || ''; $('tfMsg').style.color = bad ? '#ff8a8a' : ''; }
+  function tfShow(on) {
+    $('tfState').textContent = on ? '지금 켜져 있어요.' : '지금 꺼져 있어요.';
+    $('tfStart').hidden = on; $('tfOff').hidden = !on; $('tfOn').hidden = true; $('tfSetup').hidden = true; $('tfCode').hidden = !on; $('tfCode').value = '';
+  }
+  function tfLoad() { api('/api/admin/totp').then(function (d) { tfShow(!!d.on); }, function (e) { tfMsg(e.message, true); }); }
+  $('tfStart').addEventListener('click', function () {
+    api('/api/admin/totp/setup', 'POST', {}).then(function (d) { $('tfKey').textContent = d.secret.replace(/(.{4})/g, '$1 ').trim(); $('tfSetup').hidden = false; $('tfCode').hidden = false; $('tfOn').hidden = false; $('tfStart').hidden = true; tfMsg(''); $('tfCode').focus(); }, function (e) { tfMsg(e.message, true); });
+  });
+  $('tfOn').addEventListener('click', function () { api('/api/admin/totp/enable', 'POST', { otp: $('tfCode').value }).then(function () { tfShow(true); tfMsg('2단계 인증을 켰어요. 다음 로그인부터 코드를 물어봐요.'); }, function (e) { tfMsg(e.message, true); }); });
+  $('tfOff').addEventListener('click', function () { if (!confirm('2단계 인증을 끌까요? 끄려면 지금 인증 앱의 코드가 필요해요.')) return; api('/api/admin/totp/disable', 'POST', { otp: $('tfCode').value }).then(function () { tfShow(false); tfMsg('2단계 인증을 껐어요.'); }, function (e) { tfMsg(e.message, true); }); });
+  all("[data-tab='sec']").forEach(function (b) { b.addEventListener('click', tfLoad); });
 })();
 </script>
 </body>
