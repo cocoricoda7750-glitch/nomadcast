@@ -75,6 +75,7 @@
     <div class='tabs' role='tablist'>
       <button type='button' class='on' data-tab='users'>회원</button>
       <button type='button' data-tab='refunds'>환불 신청 <span id='tRf'></span></button>
+      <button type='button' data-tab='support'>고객센터 <span id='tSup'></span></button>
       <button type='button' data-tab='audit'>작업 기록</button>
       <button type='button' data-tab='sec'>보안</button>
     </div>
@@ -95,6 +96,17 @@
       <div class='bar'><select id='rfFlt' aria-label='환불 상태'><option value='requested'>접수됨(처리 대기)</option><option value='all'>전체</option><option value='approved'>승인</option><option value='done'>환불 완료</option><option value='rejected'>반려</option></select></div>
       <div class='box'><table><thead><tr><th>신청일</th><th>회원</th><th>결제</th><th>사유</th><th>상태 · 답변</th></tr></thead><tbody id='rBody'></tbody></table></div>
       <p class='small'>환불 승인 후 실제 결제 취소는 결제 대행사(포트원) 관리자 화면에서 해요. 이용권 기간은 회원을 눌러 조정해요. 답변은 회원의 앱·홈페이지 환불 신청 내역에 보여요.</p>
+    </section>
+    <section data-panel='support' hidden>
+      <div class='bar'><select id='supFlt' aria-label='문의 상태'><option value='open'>답변 대기</option><option value='all'>전체</option></select></div>
+      <div class='box'><table><thead><tr><th>최근</th><th>회원</th><th>마지막 메시지</th><th>상태</th></tr></thead><tbody id='sBody'></tbody></table></div>
+      <div class='box' id='supThread' hidden style='padding:16px;margin-top:12px'>
+        <h3 id='supWho' style='margin-top:0'></h3>
+        <div id='supMsgs' style='display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto;margin-bottom:12px'></div>
+        <textarea id='supReply' maxlength='2000' placeholder='회원에게 보낼 답변' style='width:100%;min-height:90px;box-sizing:border-box'></textarea>
+        <div class='bar' style='margin-top:8px'><button type='button' class='btn pri' id='supSend'>답변 보내기</button><button type='button' class='btn' id='supDone'>답변 없이 처리 완료</button><span class='small' id='supSt'></span></div>
+      </div>
+      <p class='small'>답변을 보내면 '답변 완료'가 되고, 회원 앱의 고객센터 탭에 빨간 점이 떠요. 회원이 다시 쓰면 '답변 대기'로 돌아와요. 텔레그램에는 새 문의 알림만 가고 내용은 가지 않아요.</p>
     </section>
     <section data-panel='sec' hidden>
       <div class='box' style='padding:16px'>
@@ -160,7 +172,7 @@
   function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
   var PROV = { kakao: ['카카오', 'k'], google: ['구글', 'g'] };
   var RS = { requested: '접수됨', approved: '승인', rejected: '반려', done: '환불 완료' };
-  var ACT = { memo: '메모', pass: '이용권 조정', 'pass-end': '이용권 종료', refund: '환불 처리' };
+  var ACT = { memo: '메모', pass: '이용권 조정', 'pass-end': '이용권 종료', refund: '환불 처리', support: '고객센터' };
   var DAY = 864e5, users = [], me = null, now = Date.now(), cur = null;
 
   function gate(msg) { $('app').hidden = true; $('gate').hidden = false; if (msg) $('gateMsg').textContent = msg; }
@@ -172,7 +184,7 @@
       $('who').textContent = (me.name || me.username) + ' · ' + (me.role === 'owner' ? '최고관리자' : '부관리자');
       summary(d); renderUsers();
       if (!$('dlg').hidden && cur) api('/api/admin/users/' + encodeURIComponent(cur)).then(fillUser, function () {});
-      return loadRefunds();
+      loadSup(); return loadRefunds();
     }, function (e) { gate(e.status === 403 ? '관리자 계정이 아니에요. 관리자 아이디로 로그인해 주세요.' : e.status === 401 ? '로그인이 끝났어요. 다시 로그인해 주세요.' : e.message); });
   }
   function passState(u) { if (u.lifetime) return ['평생', 'a']; if (!u.passUntil || u.passUntil <= now) return ['없음', '']; var left = Math.ceil((u.passUntil - now) / DAY); return [left + '일 남음', left <= 5 ? 'soon' : 'on']; }
@@ -233,7 +245,7 @@
     $('dSub').textContent = u.id + (u.username ? ' · 관리자 ' + u.username : '');
     var kv = $('dKv'); kv.textContent = '';
     [['로그인', (u.providers || []).map(function (x) { return (PROV[x] || [x])[0]; }).join(', ') || (u.role ? '관리자 아이디' : '-')], ['이메일', u.email || '-'], ['가입일', d8(u.createdAt, true)], ['최근 로그인', d8(u.lastLoginAt, true)],
-     ['이용권', ps[0] + (u.passUntil > now && !u.lifetime ? ' · ' + d8(u.passUntil, true) + '까지' : '') + (u.passPlan ? ' · ' + u.passPlan : '')], ['AI 상담', '오늘 ' + d.ai.today + '번 · 저장된 메시지 ' + d.ai.messages + '개']]
+     ['이용권', ps[0] + (u.passUntil > now && !u.lifetime ? ' · ' + d8(u.passUntil, true) + '까지' : '') + (u.passPlan ? ' · ' + u.passPlan : '')], ['고객센터', d.support && d.support.messages ? '메시지 ' + d.support.messages + '개 · ' + (d.support.open ? '답변 대기' : '답변 완료') : '문의 없음']]
       .forEach(function (r) { kv.appendChild(el('span', '', r[0])); kv.appendChild(el('span', '', r[1])); });
     $('dMemo').value = u.memo || '';
     var owner = me && me.role === 'owner';
@@ -283,6 +295,38 @@
   }
   $('rfFlt').addEventListener('change', renderRefunds);
 
+  // ---- 1.38.0 고객센터 ----
+  var threads = [], supCur = null;
+  function loadSup() { return api('/api/admin/support').then(function (d) { threads = d.threads || []; $('tSup').textContent = d.open ? '(' + d.open + ')' : ''; renderSup(); }, function () {}); }
+  function renderSup() {
+    var f = $('supFlt').value, tb = $('sBody'); tb.textContent = '';
+    var list = threads.filter(function (x) { return f === 'all' || x.open; });
+    if (!list.length) { var tr0 = el('tr'), td0 = el('td', 'empty', f === 'open' ? '답변을 기다리는 문의가 없어요.' : '문의가 없어요.'); td0.colSpan = 4; tr0.appendChild(td0); tb.appendChild(tr0); }
+    list.forEach(function (x) {
+      var tr = el('tr'); tr.style.cursor = 'pointer';
+      tr.appendChild(el('td', '', d8(x.lastAt, true)));
+      var u = el('td'); u.appendChild(el('b', '', x.userName)); u.appendChild(el('div', 'small', x.userEmail)); tr.appendChild(u);
+      tr.appendChild(el('td', '', (x.lastBy === 'a' ? '[답변] ' : '') + x.last));
+      tr.appendChild(el('td', '', x.open ? '답변 대기' : '답변 완료'));
+      tr.addEventListener('click', function () { openSup(x.userId, x.userName); });
+      tb.appendChild(tr);
+    });
+  }
+  function drawSup(d) {
+    var box = $('supMsgs'); box.textContent = '';
+    (d.messages || []).forEach(function (m) {
+      var b = el('div'); b.style.cssText = 'padding:8px 12px;border-radius:12px;max-width:85%;white-space:pre-wrap;' + (m.r === 'a' ? 'align-self:flex-end;background:#2a2f55' : 'align-self:flex-start;background:#1c2030;border:1px solid #333a55');
+      b.appendChild(el('div', 'small', (m.r === 'a' ? '답변 · ' + (m.by || '') : '회원 · ' + (m.from === 'web' ? '홈페이지' : '앱')) + ' · ' + d8(m.at, true)));
+      b.appendChild(document.createTextNode(m.t)); box.appendChild(b);
+    });
+    box.scrollTop = box.scrollHeight; $('supSt').textContent = d.open ? '답변 대기' : '답변 완료';
+  }
+  function openSup(id, name) { supCur = id; $('supThread').hidden = false; $('supWho').textContent = name + ' 님 문의'; $('supReply').value = ''; api('/api/admin/support/' + encodeURIComponent(id)).then(drawSup, function (e) { $('supSt').textContent = e.message; }); }
+  function sendSup(data) { if (!supCur) return; $('supSend').disabled = $('supDone').disabled = true; api('/api/admin/support/' + encodeURIComponent(supCur), 'POST', data).then(function (d) { $('supReply').value = ''; drawSup(d); return loadSup(); }, function (e) { $('supSt').textContent = e.message; }).then(function () { $('supSend').disabled = $('supDone').disabled = false; }); }
+  $('supSend').addEventListener('click', function () { var t = $('supReply').value.trim(); if (!t) { $('supSt').textContent = '답변을 적어 주세요.'; return; } sendSup({ text: t }); });
+  $('supDone').addEventListener('click', function () { if (confirm('답변 없이 처리 완료로 바꿀까요?')) sendSup({ open: false }); });
+  $('supFlt').addEventListener('change', renderSup);
+
   // ---- audit ----
   function loadAudit() {
     return api('/api/admin/audit').then(function (d) {
@@ -298,7 +342,7 @@
   all('[data-tab]').forEach(function (b) { b.addEventListener('click', function () {
     all('[data-tab]').forEach(function (x) { x.classList.toggle('on', x === b); });
     var t = b.getAttribute('data-tab'); all('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== t; });
-    if (t === 'audit') loadAudit(); if (t === 'refunds') loadRefunds();
+    if (t === 'audit') loadAudit(); if (t === 'refunds') loadRefunds(); if (t === 'support') loadSup();
   }); });
   $('reload').addEventListener('click', function () { load(); });
   load();

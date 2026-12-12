@@ -80,7 +80,7 @@
       <button class='btn full kakao' type='button' id='btnKakao'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#191600' d='M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z'/></svg>카카오로 시작하기</button>
       <button class='btn full google' type='button' id='btnGoogle'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#4285F4' d='M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z'/><path fill='#34A853' d='M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z'/><path fill='#FBBC05' d='M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z'/><path fill='#EA4335' d='M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z'/></svg>구글로 시작하기</button>
       <div class='msg' id='liMsg' role='status'></div>
-      <p class='small terms'>시작하면 <a href='/terms.html' target='_blank' rel='noopener'>이용약관</a>과 <a href='/privacy.html' target='_blank' rel='noopener'>개인정보처리방침</a>에 동의하는 것으로 봐요. 만 18세 이상만 쓸 수 있어요.</p>
+      <p class='small terms'>시작하면 <a href='/terms.html' target='_blank' rel='noopener'>이용약관</a>과 <a href='/privacy.html' target='_blank' rel='noopener'>개인정보처리방침</a>에 동의하는 것으로 봐요. 만 16세 이상만 쓸 수 있어요.</p>
       <div class='links'><button type='button' data-go='admin'>관리자 로그인</button></div>
     </div>
   </section>
@@ -139,6 +139,17 @@
       </div>
       <h2>내 환불 신청</h2>
       <div class='card rfl' id='rfList'><p class='small'>신청 내역이 없어요.</p></div>
+    </div>
+    <div id='supBox'>
+      <h2 id='support'>고객센터 문의</h2>
+      <div class='card'>
+        <p class='small' style='margin-top:0'>사용법, 결제·환불, 계정 문제를 남겨 주세요. 답변은 보통 1~2일 안에 여기와 앱의 고객센터 탭에 와요. 스트림 키, 비밀번호, 카드번호는 적지 마세요.</p>
+        <div class='rfl' id='supList'><p class='small'>문의 내역이 없어요.</p></div>
+        <label for='supText'>문의 내용</label>
+        <textarea id='supText' maxlength='1000' placeholder='예) 방송을 시작하면 화면이 멈춰요'></textarea>
+        <div class='msg' id='supMsg' role='status'></div>
+        <button class='btn pri full' type='button' id='supBtn'>문의 보내기</button>
+      </div>
     </div>
     <div id='admBox' hidden>
       <h2>관리자</h2>
@@ -213,7 +224,7 @@
     $('psUntil').textContent = life ? '관리자 계정 · 기간 제한 없음' : has ? dateStr(p.until) + '까지 이용할 수 있어요.' : '이용권이 없어도 무료 테마로 방송할 수 있어요.';
     $('buyBox').hidden = life; $('lifeNote').hidden = !life;
     $('rfBox').hidden = !!u.role; $('admBox').hidden = !u.role;
-    renderPlans(); renderHist(); renderRefundPay(); if (!u.role) loadRefunds();
+    renderPlans(); renderHist(); renderRefundPay(); if (!u.role) loadRefunds(); loadSupport();
   }
   function renderPlans() {
     if (!pub) return;
@@ -273,6 +284,22 @@
     btn.disabled = true; msg('rfMsg', '');
     api('/api/refund', 'POST', { paymentId: $('rfPay').value, reason: reason, from: 'web' }).then(function () { $('rfReason').value = ''; msg('rfMsg', '환불 신청이 접수됐어요. 처리 결과는 아래에서 확인할 수 있어요.', true); return loadRefunds(); },
       function (e) { msg('rfMsg', e.message); }).then(function () { btn.disabled = false; });
+  });
+  // ---- 1.38.0 고객센터 ----
+  function loadSupport() {
+    return api('/api/support').then(function (d) {
+      var box = $('supList'), ms = d.messages || []; box.textContent = '';
+      if (!ms.length) { box.appendChild(el('p', 'small', '문의 내역이 없어요.')); return; }
+      ms.forEach(function (m) { var div = el('div', 'r'); div.appendChild(el('span', 'st' + (m.r === 'a' ? ' done' : ''), m.r === 'a' ? '답변' : '내 문의')); div.appendChild(document.createTextNode(' · ' + dateStr(m.at)));
+        var t = el('div', 'small', m.t); t.style.whiteSpace = 'pre-wrap'; div.appendChild(t); box.appendChild(div); });
+    }).catch(function () {});
+  }
+  $('supBtn').addEventListener('click', function () {
+    var btn = this, text = $('supText').value.trim();
+    if (text.length < 2) return msg('supMsg', '문의 내용을 적어 주세요.');
+    btn.disabled = true; msg('supMsg', '');
+    api('/api/support', 'POST', { text: text, from: 'web' }).then(function () { $('supText').value = ''; msg('supMsg', '문의를 보냈어요. 답변이 오면 여기에 보여요.', true); return loadSupport(); },
+      function (e) { msg('supMsg', e.message); }).then(function () { btn.disabled = false; });
   });
   function goRefund() { if (location.hash === '#refund' && !$('vMy').hidden && !$('rfBox').hidden) setTimeout(function () { $('refund').scrollIntoView({ behavior: 'smooth', block: 'start' }); $('rfReason').focus({ preventScroll: true }); }, 60); }
   window.addEventListener('hashchange', goRefund);
