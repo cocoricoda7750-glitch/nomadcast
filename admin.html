@@ -40,7 +40,7 @@
     th{color:var(--muted);font-size:12.5px;font-weight:800;background:var(--card2);position:sticky;top:0}
     tbody tr.click{cursor:pointer} tbody tr.click:hover{background:rgba(56,225,255,.06)}
     .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(255,255,255,.07);color:var(--muted);margin-right:4px}
-    .tag.k{background:#FEE500;color:#191600}.tag.g{background:#fff;color:#1f1f1f}.tag.a{background:rgba(184,245,106,.15);color:var(--lime)}
+    .tag.k{background:#FEE500;color:#191600}.tag.g{background:#fff;color:#1f1f1f}.tag.l{background:#06C755;color:#fff}.tag.a{background:rgba(184,245,106,.15);color:var(--lime)}
     .tag.on{background:rgba(56,225,255,.15);color:var(--cyan)}.tag.soon{background:rgba(255,194,75,.15);color:var(--amber)}.tag.red{background:rgba(255,107,129,.15);color:var(--red)}
     .muted{color:var(--muted)} .small{font-size:12.5px;color:var(--muted)}
     .empty{padding:30px;text-align:center;color:var(--muted)}
@@ -170,7 +170,7 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = String(text); return e; }
   function d8(ms, time) { if (!ms) return '-'; var d = new Date(ms), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + (time ? ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) : ''); }
   function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
-  var PROV = { kakao: ['카카오', 'k'], google: ['구글', 'g'] };
+  var PROV = { kakao: ['카카오', 'k'], google: ['구글', 'g'], line: ['LINE', 'l'] };
   var RS = { requested: '접수됨', approved: '승인', rejected: '반려', done: '환불 완료' };
   var ACT = { memo: '메모', pass: '이용권 조정', 'pass-end': '이용권 종료', refund: '환불 처리', support: '고객센터' };
   var DAY = 864e5, users = [], me = null, now = Date.now(), cur = null;

@@ -55,6 +55,7 @@
     footer{max-width:560px;margin:0 auto;padding:0 18px 40px;font-size:13px;color:var(--muted)}
     .btn.kakao{background:#FEE500;color:#191600;border:0}
     .btn.google{background:#fff;color:#1f1f1f;border:0}
+    .btn.line{background:#06C755;color:#fff;border:0}
     .btn .soc{width:20px;height:20px;margin-right:8px;vertical-align:-4px}
     .card .btn.full + .btn.full{margin-top:10px}
     .terms{margin:14px 0 0;text-align:center;line-height:1.6}
@@ -77,8 +78,9 @@
     <h1>로그인</h1>
     <p class='sub'>NomadCast 앱에서 쓰는 카카오 또는 구글 계정으로 로그인하면 내 이용권과 결제·환불 내역을 볼 수 있어요. 처음이면 바로 가입돼요.</p>
     <div class='card'>
-      <button class='btn full kakao' type='button' id='btnKakao'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#191600' d='M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z'/></svg>카카오로 시작하기</button>
       <button class='btn full google' type='button' id='btnGoogle'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#4285F4' d='M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z'/><path fill='#34A853' d='M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1-3.7 1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z'/><path fill='#FBBC05' d='M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.1a11 11 0 0 0 0 9.8z'/><path fill='#EA4335' d='M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z'/></svg>구글로 시작하기</button>
+      <button class='btn full kakao' type='button' id='btnKakao'><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#191600' d='M12 3.5C6.8 3.5 2.6 6.8 2.6 10.9c0 2.6 1.7 4.9 4.3 6.2l-1 3.7c-.1.3.3.6.6.4l4.4-2.9c.4 0 .7.1 1.1.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.5 12 3.5z'/></svg>카카오로 시작하기</button>
+      <button class='btn full line' type='button' id='btnLine' hidden><svg class='soc' viewBox='0 0 24 24' aria-hidden='true'><path fill='#fff' d='M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8.1-6C21.4 14.2 22 12.7 22 11c0-4.4-4.5-8-10-8z'/><path fill='#06C755' d='M8.6 13.4H6.6a.3.3 0 0 1-.3-.3V9.2c0-.2.1-.3.3-.3h.5c.2 0 .3.1.3.3v3.2h1.2c.2 0 .3.1.3.3v.5c0 .1-.1.2-.3.2zm1.4 0h-.5a.3.3 0 0 1-.3-.3V9.2c0-.2.1-.3.3-.3h.5c.2 0 .3.1.3.3v3.9c0 .2-.1.3-.3.3zm4.2 0h-.5l-.1-.1-1.8-2.4v2.2c0 .2-.1.3-.3.3h-.5a.3.3 0 0 1-.3-.3V9.2c0-.2.1-.3.3-.3h.5l.1.1 1.8 2.4V9.2c0-.2.1-.3.3-.3h.5c.2 0 .3.1.3.3v3.9c0 .2-.1.3-.3.3zm3.2-3.4h-1.2v.6h1.2c.2 0 .3.1.3.3v.5c0 .2-.1.3-.3.3h-1.2v.6h1.2c.2 0 .3.1.3.3v.5c0 .2-.1.3-.3.3h-1.9a.3.3 0 0 1-.3-.3V9.2c0-.2.1-.3.3-.3h1.9c.2 0 .3.1.3.3v.5c0 .2-.1.3-.3.3z'/></svg>LINE으로 시작하기</button>
       <div class='msg' id='liMsg' role='status'></div>
       <p class='small terms'>시작하면 <a href='/terms.html' target='_blank' rel='noopener'>이용약관</a>과 <a href='/privacy.html' target='_blank' rel='noopener'>개인정보처리방침</a>에 동의하는 것으로 봐요. 만 16세 이상만 쓸 수 있어요.</p>
       <div class='links'><button type='button' data-go='admin'>관리자 로그인</button></div>
@@ -218,7 +220,7 @@
   function renderMe() {
     var u = me || {}, p = u.pass || {}, now = Date.now(), has = (p.until || 0) > now, life = !!p.lifetime;
     $('myName').textContent = (u.name || '회원') + '님';
-    $('myId').textContent = u.username ? '관리자 아이디 ' + u.username : (u.providers || []).map(function (p) { return p === 'kakao' ? '카카오 계정' : p === 'google' ? '구글 계정' : p; }).join(' · ');
+    $('myId').textContent = u.username ? '관리자 아이디 ' + u.username : (u.providers || []).map(function (p) { return p === 'kakao' ? '카카오 계정' : p === 'google' ? '구글 계정' : p === 'line' ? 'LINE 계정' : p; }).join(' · ');
     $('psName').textContent = has ? (p.planName || '이용권') : '없음';
     $('psDays').textContent = life ? '평생' : has ? Math.ceil((p.until - now) / 864e5) + '일' : '-';
     $('psUntil').textContent = life ? '관리자 계정 · 기간 제한 없음' : has ? dateStr(p.until) + '까지 이용할 수 있어요.' : '이용권이 없어도 무료 테마로 방송할 수 있어요.';
@@ -351,12 +353,17 @@
   }
 
   // ---- Google / Kakao (accounts made in the app with those buttons have no password) ----
-  ['kakao', 'google'].forEach(function (p) {
-    $(p === 'kakao' ? 'btnKakao' : 'btnGoogle').addEventListener('click', function () {
-      if (pub && pub.login && !pub.login[p]) return msg('liMsg', (p === 'kakao' ? '카카오' : '구글') + ' 로그인을 준비하고 있어요. 조금만 기다려 주세요.');
+  ['kakao', 'google', 'line'].forEach(function (p) {
+    $(p === 'kakao' ? 'btnKakao' : p === 'line' ? 'btnLine' : 'btnGoogle').addEventListener('click', function () {
+      if (pub && pub.login && !pub.login[p]) return msg('liMsg', (p === 'kakao' ? '카카오' : p === 'line' ? 'LINE' : '구글') + ' 로그인을 준비하고 있어요. 조금만 기다려 주세요.');
       location.href = API + '/api/auth/' + p + '/start?to=web';
     });
   });
+  function layLine() {   // 1.40.0
+    var lineOn = !!(pub && pub.login && pub.login.line), ja = (window.NC_LANG || document.documentElement.lang) === 'ja';
+    $('btnLine').hidden = !lineOn; $('btnKakao').hidden = ja && lineOn;
+    if (ja && lineOn) $('btnGoogle').parentNode.insertBefore($('btnLine'), $('btnKakao'));
+  }
   function socialReturn() {
     var q = new URLSearchParams(location.search), c = q.get('login'), e = q.get('loginError');
     if (!c && !e) return null;
@@ -372,6 +379,8 @@
   // ---- start ----
   api('/api/public-config').then(function (d) {
     pub = d; renderPlans();
+    // 1.40.0: LINE login (Japan) when the server has it. Google stays first; Japanese: Google, LINE (Kakao hidden)
+    layLine(); window.addEventListener('load', layLine);   // lang.js may load after this answer
   }).catch(function () {});
   var sr = socialReturn();
   if (sr) { /* handled */ }
