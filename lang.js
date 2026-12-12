@@ -357,7 +357,7 @@
     s.textContent = '.langsw{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:12.5px;font-weight:800;line-height:1;vertical-align:middle}' +
       '.langsw button{background:none;border:0;color:inherit;opacity:.6;padding:6px 9px;border-radius:999px;cursor:pointer;font:inherit}' +
       ".langsw button[aria-pressed='true']{opacity:1;background:rgba(255,255,255,.16)}" +
-      "@media (max-width:560px){.langsw{font-size:11.5px}.langsw button{padding:5px 7px}}html[lang='en'] .nav li a,html[lang='ja'] .nav li a{padding:8px 8px}html[lang='en'] .nav .wrap,html[lang='ja'] .nav .wrap{gap:14px}html[lang='ja'],html[lang='ja'] *{word-break:normal !important;overflow-wrap:anywhere;line-break:strict}";
+      "@media (max-width:560px){.langsw{font-size:11.5px}.langsw button{padding:5px 7px}}html[lang='en'] .nav li a,html[lang='ja'] .nav li a{padding:8px 8px}html[lang='en'] .nav .wrap,html[lang='ja'] .nav .wrap{gap:14px}html[lang='ja'],html[lang='ja'] *{word-break:normal !important;line-break:strict}.langsw button,html[lang='ja'] .nav a,html[lang='ja'] .btn{white-space:nowrap}html[lang='ja'] h1{word-break:keep-all !important;overflow-wrap:anywhere}html[lang='ja'] .nav li a{padding:8px 5px}html[lang='ja'] .langsw button{padding:6px 7px}";
     document.head.appendChild(s);
   }
   function boot() { css(); switcher(); if (LANG !== 'ko') applyEn(); }
