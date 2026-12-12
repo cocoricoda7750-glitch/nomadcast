@@ -66,7 +66,8 @@
     .rfl .r{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.rfl .r:last-child{border-bottom:0}
     .rfl .st{font-weight:800;color:var(--cyan)}.rfl .st.done{color:var(--lime)}.rfl .st.rejected{color:var(--red)}
     [hidden]{display:none!important}
-  </style>
+  [data-live][hidden],[data-soon][hidden]{display:none !important}
+</style>
 </head>
 <body>
 <header class='top'><div class='in'><a class='logo' href='/'>nomad<span>cast</span></a><span data-langsw style='margin-left:auto;margin-right:8px'></span><a class='home' href='/' aria-label='홈으로'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round'/></svg><span>홈</span></a></div></header>
@@ -117,7 +118,8 @@
 
     <div id='buyBox'>
       <h2>이용권 구매</h2>
-      <div class='card'><b>이용권 구매는 준비 중이에요</b><p class='small' style='margin:6px 0 0'>지금은 구매할 수 없어요. 준비가 끝나면 앱의 이용권 탭에서 Google Play 결제로 구매할 수 있어요. 그동안 무료 테마로 방송할 수 있어요.</p></div>
+      <div class='card' data-live hidden><b>이용권은 앱에서 구매해요</b><p class='small' style='margin:6px 0 0'>NomadCast 앱의 이용권 탭에서 Google Play 결제로 구매할 수 있어요. 구매한 이용권과 결제 내역은 이 페이지에서도 볼 수 있어요.</p><a class='btn pri full' data-play href='https://play.google.com/store/apps/details?id=com.nomadcast.app' rel='noopener' target='_blank' style='margin-top:12px;text-align:center;text-decoration:none'>Google Play에서 받기</a></div>
+      <div class='card' data-soon><b>이용권 구매는 준비 중이에요</b><p class='small' style='margin:6px 0 0'>지금은 구매할 수 없어요. 준비가 끝나면 앱의 이용권 탭에서 Google Play 결제로 구매할 수 있어요. 그동안 무료 테마로 방송할 수 있어요.</p></div>
       <div hidden aria-hidden='true'><div class='plans' id='plans'></div><div class='methods' id='methods'></div><div class='msg' id='payMsg' role='status'></div><button class='btn pri full' type='button' id='payBtn' disabled>결제하기</button></div>
     </div>
     <p class='small' id='lifeNote' hidden>관리자 계정은 평생 이용권이라 구매할 필요가 없어요.</p>
@@ -388,6 +390,7 @@
   else show(location.hash === '#admin' ? 'vAdmin' : 'vLogin');
 })();
 </script>
+<script src='/playlive.js'></script>
 <script src='/lang.js'></script>
 </body>
 </html>

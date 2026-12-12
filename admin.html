@@ -170,6 +170,8 @@
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = String(text); return e; }
   function d8(ms, time) { if (!ms) return '-'; var d = new Date(ms), p = function (n) { return String(n).padStart(2, '0'); }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + (time ? ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) : ''); }
   function won(n) { return Number(n || 0).toLocaleString('ko-KR') + '원'; }
+  // 1.41.0: Google Play outside Korea is paid in local currency (USD, JPY...). amount stays the KRW list price.
+  function money(p) { if (p && p.currency && p.currency !== 'KRW' && p.paid != null) { var t; try { t = new Intl.NumberFormat('ko-KR', { style: 'currency', currency: p.currency }).format(p.paid); } catch (e) { t = p.paid + ' ' + p.currency; } return t + ' (' + p.currency + (p.priceFrom === 'app' ? ', 앱 표시 가격' : '') + ')'; } return won(p && p.amount); }
   var PROV = { kakao: ['카카오', 'k'], google: ['구글', 'g'], line: ['LINE', 'l'] };
   var RS = { requested: '접수됨', approved: '승인', rejected: '반려', done: '환불 완료' };
   var ACT = { memo: '메모', pass: '이용권 조정', 'pass-end': '이용권 종료', refund: '환불 처리', support: '고객센터' };
@@ -222,7 +224,7 @@
       tr.appendChild(el('td', '', d8(u.createdAt)));
       tr.appendChild(el('td', '', d8(u.lastLoginAt, true)));
       var ps = passState(u), pt = el('td'); pt.appendChild(el('span', 'tag ' + ps[1], ps[0])); if (u.passUntil > now && !u.lifetime) pt.appendChild(el('div', 'small', d8(u.passUntil) + '까지')); tr.appendChild(pt);
-      tr.appendChild(el('td', '', u.payCount ? won(u.paid) + ' (' + u.payCount + '건)' : '-'));
+      tr.appendChild(el('td', '', u.payCount ? (u.paidText || won(u.paid)) + ' (' + u.payCount + '건)' : '-'));
       var rf = el('td'); if (u.refundOpen) rf.appendChild(el('span', 'tag red', u.refundOpen + '건 대기')); else rf.textContent = '-'; tr.appendChild(rf);
       tr.appendChild(el('td', 'small', u.memo ? u.memo.slice(0, 30) + (u.memo.length > 30 ? '…' : '') : ''));
       tr.addEventListener('click', function () { openUser(u.id); });
@@ -254,10 +256,10 @@
     $('ownerOnly').textContent = owner ? '' : '(최고관리자만 바꿀 수 있어요)';
     var pl = $('dPays'); pl.textContent = '';
     if (!d.payments.length) pl.appendChild(el('div', 'small', '결제 내역이 없어요.'));
-    d.payments.forEach(function (p) { pl.appendChild(el('div', 'it', d8(p.paidAt || p.createdAt, true) + ' · ' + p.planName + ' · ' + won(p.amount) + ' · ' + (p.methodName || '') + ' · ' + p.status)); });
+    d.payments.forEach(function (p) { pl.appendChild(el('div', 'it', d8(p.paidAt || p.createdAt, true) + ' · ' + p.planName + ' · ' + money(p) + ' · ' + (p.methodName || '') + ' · ' + p.status)); });
     var rl = $('dRfs'); rl.textContent = '';
     if (!d.refunds.length) rl.appendChild(el('div', 'small', '환불 신청이 없어요.'));
-    d.refunds.forEach(function (r) { var it = el('div', 'it'); it.appendChild(el('b', '', RS[r.status] || r.status)); it.appendChild(document.createTextNode(' · ' + d8(r.createdAt, true) + (r.planName ? ' · ' + r.planName + ' ' + won(r.amount) : '') + ' · ' + r.reason)); if (r.answer) it.appendChild(el('div', 'small', '답변: ' + r.answer)); rl.appendChild(it); });
+    d.refunds.forEach(function (r) { var it = el('div', 'it'); it.appendChild(el('b', '', RS[r.status] || r.status)); it.appendChild(document.createTextNode(' · ' + d8(r.createdAt, true) + (r.planName ? ' · ' + r.planName + ' ' + money(r) : '') + ' · ' + r.reason)); if (r.answer) it.appendChild(el('div', 'small', '답변: ' + r.answer)); rl.appendChild(it); });
   }
   function change(data, okMsg) {
     if (!cur) return;
@@ -282,7 +284,7 @@
       var tr = el('tr');
       tr.appendChild(el('td', '', d8(r.createdAt, true)));
       var u = el('td'); var a = el('a', '', r.userName || '-'); a.href = '#'; a.addEventListener('click', function (e) { e.preventDefault(); openUser(r.userId); }); u.appendChild(a); u.appendChild(el('div', 'small', r.userEmail || '')); u.appendChild(el('div', 'small', r.from === 'app' ? '앱에서 신청' : '홈페이지에서 신청')); tr.appendChild(u);
-      tr.appendChild(el('td', '', r.planName ? r.planName + ' · ' + won(r.amount) : '결제 지정 없음'));
+      tr.appendChild(el('td', '', r.planName ? r.planName + ' · ' + money(r) : '결제 지정 없음'));
       tr.appendChild(el('td', '', r.reason));
       var c = el('td'), sel = el('select'); Object.keys(RS).forEach(function (k) { var o = el('option', '', RS[k]); o.value = k; if (k === r.status) o.selected = true; sel.appendChild(o); });
       var ans = el('input'); ans.placeholder = '회원에게 보일 답변'; ans.value = r.answer || ''; ans.maxLength = 500; ans.style.width = '100%'; ans.style.marginTop = '6px';
