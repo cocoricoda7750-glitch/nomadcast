@@ -19,7 +19,7 @@
 <tr><td>Payments (required)</td><td>Payment method type, amount and time, payment number, and for Google Play payments the order number and purchase verification value (card numbers are handled by the payment provider or Google and are not stored by the Company)</td><td>Providing passes, refunds, keeping records required by law</td></tr>
 <tr><td>AI help (only when used)</td><td>Questions you type, AI answers, time of each question, number of uses per day</td><td>Answering questions about the app, showing your chat history, managing the daily limit</td></tr>
 </table>
-<p>Camera and microphone data used while streaming stay on your phone and are not sent to the Company's servers. Location (GPS) is used on your phone for speed, distance and the map. To show the weather, your current coordinates are sent to a weather service (Open-Meteo), and to show the map, requests for nearby map images are sent to OpenStreetMap. Only if you turn on the PC overlay connection (a pass feature), your stream screen settings and current location, speed and route pass through the Company's server to your PC screen. Location data is only relayed and is not written to the server's disk.</p>
+<p>Camera and microphone data used while streaming stay on your phone and are not sent to the Company's servers. Location (GPS) is used on your phone for speed, distance and the map. To show the weather, your current coordinates are rounded to about 1 km and sent to the Company's server, which asks the Norwegian Meteorological Institute (MET Norway) on your behalf (your IP address is not passed to MET Norway, and the coordinates are not stored). To show the map, requests for nearby map images are sent to OpenStreetMap. Only if you turn on the PC overlay connection (a pass feature), your stream screen settings and current location, speed and route pass through the Company's server to your PC screen. Location data is only relayed and is not written to the server's disk.</p>
 
 <h3 id="youtube">Connecting a YouTube account (optional, YouTube API Services)</h3>
 <p>Only for members who choose "Connect YouTube account" in Settings, the Company uses YouTube API Services. When you connect, we store the access permission (token) issued by Google and your connected channel name on our server, and act only on your own channel to: create a live broadcast and bind it to your stream key, apply the title, privacy, category, DVR and latency settings you chose in the app, check the broadcast status, and read the live chat messages (author display name and text) and the viewer, like and subscriber counts of your live stream (to show them on the stream screen and read chat aloud; chat messages are not stored on our server). We do not upload or delete videos or read or change comments or other channel data, and we do not sell or share YouTube data.</p>
@@ -54,6 +54,19 @@
 <tr><th>Retention</th><td>According to Google's policy. While the free tier is used, what you type may be used to improve Google services, so please don't type personal information.</td></tr>
 </table>
 <p>If you don't want your information transferred abroad, simply don't use AI help. Other features are not affected.</p>
+<p>AI help is not offered in the European Economic Area (EU member states, Iceland, Liechtenstein and Norway), the UK or Switzerland. We decide this from the country of your IP address (IP Geolocation by <a href="https://db-ip.com">DB-IP</a>) and your phone's time zone, and we do not store the result.</p>
+
+<h3>Transfer of personal information abroad (operator notifications)</h3>
+<p>So the operator learns about sign-ups, payments and refunds right away, the information below is sent to the operator's own Telegram chat. Names are masked except for the first letter, and email addresses, notes and refund reasons are not sent.</p>
+<table>
+<tr><th>Recipient</th><td>Telegram Messenger Inc. (Telegram) · Contact: https://telegram.org/faq</td></tr>
+<tr><th>Country</th><td>The United Arab Emirates and other countries where Telegram servers are located</td></tr>
+<tr><th>Items</th><td>Masked name and the last 4 characters of the member number, sign-in method, sign-up and last sign-in dates, pass type and period, payment and refund amounts and times</td></tr>
+<tr><th>When and how</th><td>When a sign-up, payment or refund happens and when the operator looks it up, over an encrypted connection (HTTPS)</td></tr>
+<tr><th>Purpose</th><td>Operator notifications and checking sales</td></tr>
+<tr><th>Retention</th><td>Until the operator deletes it from the chat</td></tr>
+</table>
+
 
 <h2>4. Your rights</h2>
 <p>You can view or change your information, or delete your account, at any time (App Settings &gt; My account &gt; Delete account). If you've removed the app or can't sign in, you can ask for deletion by email by following the account and data deletion page (https://www.nomadcast.app/delete-account.html).</p>
