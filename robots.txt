@@ -7,3 +7,5 @@ Disallow: /README.md
 # 회원 화면(account.html)은 막지 않아요: 페이지 안의 noindex 표시를 검색엔진이 읽어야 검색 결과에서 빠져요
 
 Sitemap: https://www.nomadcast.app/sitemap.xml
+
+#DaumWebMasterTool:710d225942fc9569301a20db97b5372ae517fc1c4c61df05b35894d1355355c7:q1NETlRFWibVKaVco+1Bow==
