@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>노마드캐스트 NomadCast</title>
+  <link>https://www.nomadcast.app/</link>
+  <description>노마드캐스트(NomadCast) 배달·라이딩 유튜브 라이브 방송 앱 공식 홈페이지</description>
+  <language>ko</language>
+  <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+  <item>
+    <title>노마드캐스트 NomadCast | 배달·라이딩 유튜브 라이브 방송 앱</title>
+    <link>https://www.nomadcast.app/</link>
+    <guid>https://www.nomadcast.app/</guid>
+    <description>노마드캐스트(NomadCast)는 휴대폰 하나로 배달·라이딩 유튜브 라이브를 하는 안드로이드 앱이에요. 테마 오버레이, 배달 카운트, GPS 지도, 실시간 채팅, 액션캠 연결까지 PC 없이 바로 송출해요.</description>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>NomadCast | YouTube live streaming app for delivery riders and motorcyclists</title>
+    <link>https://www.nomadcast.app/en/</link>
+    <guid>https://www.nomadcast.app/en/</guid>
+    <description>Go live on YouTube from your phone while you ride or deliver. Theme overlays, delivery count, GPS map, live chat and action cam support, without a PC.</description>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>ノマドキャスト NomadCast | 配達ライダー・バイクライダーのためのYouTubeライブ配信アプリ</title>
+    <link>https://www.nomadcast.app/ja/</link>
+    <guid>https://www.nomadcast.app/ja/</guid>
+    <description>スマホからYouTubeでライブ配信。テーマオーバーレイ、配達カウント、GPS地図、ライブチャット、アクションカムに対応し、PCなしで配信できるAndroidアプリです。</description>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>
