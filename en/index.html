@@ -629,7 +629,7 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
 <script>(function(){var lb=document.getElementById('thLb');if(!lb)return;var im=lb.querySelector('img'),cap=lb.querySelector('p'),list=[],at=0;
 function cards(){return Array.prototype.slice.call(document.querySelectorAll('#themes .th'));}
 function label(c){var d=c.querySelector('div');if(!d)return'';var t='';for(var n=d.firstChild;n;n=n.nextSibling){if(n.nodeType===3)t+=n.textContent;}return t.trim();}
-function show(i){list=cards();if(!list.length)return;at=(i+list.length)%list.length;var c=list[at],g=c.querySelector('img');im.src=g.currentSrc||g.src;im.alt=g.alt;cap.textContent=label(c)+(/\/t-[a-z]+\.jpg/.test(g.getAttribute('src')||'')?" · Nano Banana 3 preview image (coming in an update)":'');lb.hidden=false;document.body.style.overflow='hidden';}
+function show(i){list=cards();if(!list.length)return;at=(i+list.length)%list.length;var c=list[at],g=c.querySelector('img');im.src=g.currentSrc||g.src;im.alt=g.alt;cap.textContent=label(c);lb.hidden=false;document.body.style.overflow='hidden';}
 function hide(){lb.hidden=true;document.body.style.overflow='';im.removeAttribute('src');}
 document.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('#themes .th img');if(g){e.preventDefault();show(cards().indexOf(g.closest('.th')));}});
 lb.addEventListener('click',function(e){if(e.target.classList.contains('pv')){show(at-1);return;}if(e.target.classList.contains('nx')){show(at+1);return;}if(e.target!==im)hide();});
