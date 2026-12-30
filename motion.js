@@ -3,9 +3,9 @@
   'use strict';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var BAND = {
-    ko: ['PC 없이', '휴대폰 하나로 유튜브 라이브', '방송 테마 12종', 'GPS 지도·주행 거리', '배달 카운트', '채팅 읽어주기', '채팅 효과', '화면전환 모드', '액션캠 연결'],
-    en: ['No PC needed', 'Go live on YouTube from your phone', '12 stream themes', 'GPS map & distance', 'Delivery counter', 'Chat read-aloud', 'Chat effects', 'Privacy shield', 'Action cam support'],
-    ja: ['PC不要', 'スマホひとつでYouTubeライブ', '配信テーマ12種', 'GPSマップ・走行距離', '配達カウント', 'チャット読み上げ', 'チャットエフェクト', '画面切り替えモード', 'アクションカム対応']
+    ko: ['PC 없이', '휴대폰 하나로 유튜브 라이브', '방송 테마 12종', 'GPS 지도·주행 거리', '배달 카운트', '화면전환 모드', '액션캠 연결'],
+    en: ['No PC needed', 'Go live on YouTube from your phone', '12 stream themes', 'GPS map & distance', 'Delivery counter', 'Privacy shield', 'Action cam support'],
+    ja: ['PC不要', 'スマホひとつでYouTubeライブ', '配信テーマ12種', 'GPSマップ・走行距離', '配達カウント', '画面切り替えモード', 'アクションカム対応']
   };
   function lang() { var l = (document.documentElement.lang || 'ko').slice(0, 2); return BAND[l] ? l : 'ko'; }
 
