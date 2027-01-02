@@ -359,9 +359,22 @@
   ['kakao', 'google', 'line'].forEach(function (p) {
     $(p === 'kakao' ? 'btnKakao' : p === 'line' ? 'btnLine' : 'btnGoogle').addEventListener('click', function () {
       if (pub && pub.login && !pub.login[p]) return msg('liMsg', (p === 'kakao' ? '카카오' : p === 'line' ? 'LINE' : '구글') + ' 로그인을 준비하고 있어요. 조금만 기다려 주세요.');
-      location.href = API + '/api/auth/' + p + '/start?to=web';
+      startSocial(p);
     });
   });
+  // 2027-01-02 security: a sign-in finishes only in the browser that started it (a login link made by someone else is refused)
+  var VKEY = 'nc.web.verifier';
+  function b64u(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function startSocial(p) {
+    var v = b64u(crypto.getRandomValues(new Uint8Array(32)));
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (h) {
+      write(VKEY, { v: v, at: Date.now() }); location.href = API + '/api/auth/' + p + '/start?to=web&cc=' + b64u(h);
+    }).catch(function () { show('vLogin'); msg('liMsg', '로그인하지 못했어요. 다시 시도해 주세요.'); });
+  }
+  function socialGo() {   // the homepage's login window opens this page with ?go=
+    var p = new URLSearchParams(location.search).get('go'); if (p !== 'kakao' && p !== 'google' && p !== 'line') return false;
+    history.replaceState(null, '', location.pathname); startSocial(p); return true;
+  }
   function layLine() {   // 1.40.0
     var lineOn = !!(pub && pub.login && pub.login.line), ja = (window.NC_LANG || document.documentElement.lang) === 'ja';
     $('btnLine').hidden = !lineOn; $('btnKakao').hidden = ja && lineOn;
@@ -372,7 +385,9 @@
     if (!c && !e) return null;
     history.replaceState(null, '', location.pathname);
     if (e || !/^[A-Za-z0-9_-]{10,64}$/.test(c)) { show('vLogin'); msg('liMsg', '로그인하지 못했어요. 다시 시도해 주세요.'); return Promise.resolve(); }
-    return api('/api/auth/exchange', 'POST', { code: c }).then(setSession, function (er) { show('vLogin'); msg('liMsg', er.message); });
+    var s = read(VKEY); write(VKEY, null);
+    if (!s || typeof s.v !== 'string' || !(Date.now() - s.at < 9e5)) { show('vLogin'); msg('liMsg', '로그인하지 못했어요. 다시 시도해 주세요.'); return Promise.resolve(); }
+    return api('/api/auth/exchange', 'POST', { code: c, v: s.v }).then(setSession, function (er) { show('vLogin'); msg('liMsg', er.message); });
   }
 
   // ---- opened as the homepage's login window: 홈 closes it and returns to the homepage ----
@@ -387,6 +402,7 @@
   }).catch(function () {});
   var sr = socialReturn();
   if (sr) { /* handled */ }
+  else if (socialGo()) { /* on the way to Google / Kakao / LINE */ }
   else if (token()) loadMe().then(function () { resumePayment(); goRefund(); }, function () { show('vLogin'); });
   else show(location.hash === '#admin' ? 'vAdmin' : 'vLogin');
 })();
