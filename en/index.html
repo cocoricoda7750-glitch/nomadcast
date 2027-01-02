@@ -604,7 +604,7 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
   for(var i=0;i<bs.length;i++) bs[i].addEventListener('click',function(){
     var p=this.getAttribute('data-social'); if(p!=='kakao'&&p!=='google'&&p!=='line') return;
     for(var j=0;j<bs.length;j++) bs[j].disabled=true;
-    var url=API+'/api/auth/'+p+'/start?to=web';
+    var url='/account.html?go='+p;   // 2027-01-02: account.html starts the sign-in (it makes this browser's check value)
     if(popup(url)){ for(var j2=0;j2<bs.length;j2++) bs[j2].disabled=false; close(); return; }
     document.getElementById('lgMsg').style.color='#b8f56a'; document.getElementById('lgMsg').textContent=(p==='kakao'?'카카오':p==='line'?'LINE':'구글')+' 로그인 화면으로 이동해요…';
     location.href=url;   // popup blocked: same window
