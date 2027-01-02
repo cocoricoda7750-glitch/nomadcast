@@ -179,27 +179,18 @@ details p{margin:0 0 16px;color:var(--muted);font-size:14.8px}
 footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer a{color:var(--text)}
-/* 배달벗 partnership banner (2027-01-03). Korean only */
+/* 배달벗 partnership banner (2027-01-03). Korean only. The picture is the 나노바나나3 image as it came */
 .bdbp{padding:30px 0 34px;border-top:0}
-.bdbp-card{display:grid;grid-template-columns:1.3fr .7fr;gap:10px 26px;align-items:center;background:linear-gradient(135deg,#f8ba63,#ee9b3d);color:#33200f;border-radius:26px;padding:30px 34px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
-.bdbp-tag{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:#6a3d12}
-.bdbp-tag img{width:34px;height:34px;border-radius:9px}
-.bdbp h2{margin:12px 0 6px;font-size:clamp(24px,3vw,34px);line-height:1.25;letter-spacing:-.03em;color:#2b1a0b;font-weight:850}
-.bdbp-sub{margin:0 0 16px;font-size:15.5px;color:#55371a;font-weight:600}
-.bdbp-list{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bdbp-list li{background:rgba(255,255,255,.44);border-radius:14px;padding:10px 13px;font-size:13.8px;color:#4a2f14;line-height:1.45}
-.bdbp-list b{display:block;font-size:15px;color:#2b1a0b}
-.bdbp-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bdbp .wrap{max-width:1040px}
+.bdbp-img{display:block;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.bdbp-img img{width:100%;height:auto}
+.bdbp-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px}
 .bdbp-cta a{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15.5px;padding:12px 20px;border-radius:14px}
-.bdbp-go{background:#2b1a0b;color:#fff}
-.bdbp-yt{background:rgba(43,26,11,.1);color:#2b1a0b;border:1px solid rgba(43,26,11,.28)}
-.bdbp-foot{margin:12px 0 0;font-size:12.5px;color:#6a4a26}
-.bdbp-art{display:flex;align-items:flex-end;justify-content:center}
-.bdbp-art img{width:54%;max-width:230px;height:auto}
-.bdbp-art img+img{margin-left:-8%}
+.bdbp-go{background:linear-gradient(90deg,#ffb45a,#ff8f2e);color:#2b1a0b}
+.bdbp-yt{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
+.bdbp-foot{margin:12px 0 0;font-size:12.5px;color:var(--muted);text-align:center}
 html:not([lang^='ko']) .bdbp{display:none}
-@media (max-width:980px){.bdbp-card{grid-template-columns:1fr;padding:24px 22px}.bdbp-art{order:-1}.bdbp-art img{max-width:150px}}
-@media (max-width:560px){.bdbp{padding:18px 0 24px}.bdbp-card{padding:18px 16px;border-radius:20px}.bdbp-art img{max-width:112px}.bdbp h2{margin-top:8px}.bdbp-sub{font-size:14.5px;margin-bottom:12px}.bdbp-list{gap:6px;margin-bottom:14px}.bdbp-list li{padding:8px 10px;font-size:12.6px;line-height:1.4}.bdbp-list b{font-size:14px}.bdbp-cta a{width:100%;justify-content:center;padding:11px 16px}}
+@media (max-width:560px){.bdbp{padding:18px 0 24px}.bdbp-img{border-radius:18px}.bdbp-cta a{width:100%;justify-content:center;padding:11px 16px}}
 /* download */
 .navlog{margin-left:auto;color:var(--text);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap;background:rgba(255,255,255,.04)}
 .navadm{margin-left:auto;background:rgba(184,245,106,.12);color:#b8f56a;border:1px solid rgba(184,245,106,.45);padding:7px 14px;border-radius:999px;font-weight:800;font-size:14px;white-space:nowrap}
@@ -339,30 +330,16 @@ em{font-style:normal;color:#d8f6ff;font-weight:700}
   </div>
 </div>
 
-<section class='bdbp' id='partner' aria-label='배달벗 파트너십'>
+<section class='bdbp' id='partner' aria-label='노마드캐스트와 배달벗 파트너십'>
   <div class='wrap'>
-    <div class='bdbp-card'>
-      <div>
-        <span class='bdbp-tag'><img alt='' height='34' src='img/bdb-logo.webp' width='34'/>PARTNERSHIP · 배달벗 파트너십</span>
-        <h2>콜 잡는 동안,<br/>나머지는 배달벗이 챙겨요.</h2>
-        <p class='bdbp-sub'>노마드캐스트와 함께 달리는 배달 라이더 앱, 배달벗이에요.</p>
-        <ul class='bdbp-list'>
-          <li><b>자동내비</b><span>콜을 수락하면 고른 내비로 길안내를 열어요.</span></li>
-          <li><b>자동 장부 기록</b><span>수익, 평균, 예상 실수령액을 저절로 계산해요.</span></li>
-          <li><b>정기점검 알림</b><span>엔진오일, 타이어, 패드. 바꿀 때를 알려 줘요.</span></li>
-          <li><b>방송 화면 연동</b><span>오늘 수익을 노마드캐스트 라이브 화면에 띄워요.</span></li>
-        </ul>
-        <div class='bdbp-cta'>
-          <a class='bdbp-go' href='https://xn--bk1bs9o4i.com/' rel='noopener' target='_blank'>배달벗 보러 가기 →</a>
-          <a class='bdbp-yt' href='https://www.youtube.com/@%EB%B0%B0%EB%8B%AC%EB%B2%97' rel='noopener' target='_blank'>▶ 유튜브 @배달벗</a>
-        </div>
-        <p class='bdbp-foot'>배달벗.com · 배달벗은 NomadCast가 운영하는 배달 라이더 앱이에요.</p>
-      </div>
-      <div class='bdbp-art' aria-hidden='true'><img alt='' height='440' loading='lazy' src='img/bdb-cat.webp' width='440'/><img alt='' height='440' loading='lazy' src='img/bdb-dog.webp' width='440'/></div>
+    <a class='bdbp-img' href='https://xn--bk1bs9o4i.com/' rel='noopener' target='_blank'><picture><source height='1344' media='(max-width:560px)' srcset='img/bdb-partner-m.webp' width='756'/><img alt='노마드캐스트 × 배달벗 파트너십. 배달벗 링크만 넣으면 라이브 방송에 오늘 건수·수익이 실시간으로 나와요. 자동내비, 자동 장부 기록, 정기점검 알림, 라이브 방송 연동.' height='756' src='img/bdb-partner.webp' width='1344'/></picture></a>
+    <div class='bdbp-cta'>
+      <a class='bdbp-go' href='https://xn--bk1bs9o4i.com/' rel='noopener' target='_blank'>배달벗 보러 가기 →</a>
+      <a class='bdbp-yt' href='https://www.youtube.com/@%EB%B0%B0%EB%8B%AC%EB%B2%97' rel='noopener' target='_blank'>▶ 유튜브 @배달벗</a>
     </div>
+    <p class='bdbp-foot'>배달벗.com · 배달벗은 NomadCast가 운영하는 배달 라이더 앱이에요. 이미지는 AI(제미나이)로 만들었고, 화면 속 건수와 금액은 예시예요.</p>
   </div>
 </section>
-
 <section id='how'>
   <div class='wrap'>
     <div class='eyebrow'>How it works</div>
